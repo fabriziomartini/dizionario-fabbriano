@@ -7,6 +7,9 @@
   <!-- SEO Meta -->
   <title>Dario Fabbri: Analista Geopolitico, Biografia e Opere | Dizionario Fabbriano</title>
   <meta name="description" content="Scopri chi è Dario Fabbri, analista geopolitico italiano, direttore di Domino, ideatore della geopolitica umana. Biografia, libri, podcast e metodo." />
+  <meta name="keywords" content="dario fabbri, biografia dario fabbri, analista geopolitico, geopolitica umana, domino rivista, libri dario fabbri">
+  <meta name="author" content="Fabrizio Martini">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://fabriziomartini.github.io/dizionario-fabbriano/biografia.html" />
 
   <!-- Open Graph -->
@@ -15,6 +18,7 @@
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://fabriziomartini.github.io/dizionario-fabbriano/biografia.html" />
   <meta property="og:locale" content="it_IT" />
+  <meta property="og:image" content="img/foto-dario-fabbri.jpg" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -100,9 +104,22 @@
   }
   </script>
 
+  <link rel="icon" type="image/x-icon" href="img/foto-dario-fabbri.jpg">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      fetch('footer.html')
+        .then(response => { if (!response.ok) throw new Error('Errore nel caricamento'); return response.text(); })
+        .then(html => { document.getElementById('main-footer').innerHTML = html; })
+        .catch(error => console.error('Errore footer:', error));
+    });
+  </script>
+
   <style>
-    /* Stili minimali — sostituisci con il tuo CSS o framework */
-    body { font-family: Georgia, serif; line-height: 1.75; color: #1a1a1a; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+    body { font-family: Georgia, serif; line-height: 1.75; color: #1a1a1a; }
+    .bio-content { max-width: 860px; margin: 0 auto; padding: 1.5rem; }
     h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: .5rem; }
     h2 { font-size: 1.5rem; margin-top: 2.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: .4rem; }
     h3 { font-size: 1.15rem; margin-top: 1.5rem; color: #333; }
@@ -121,12 +138,14 @@
 
 <body>
 
-  <!-- BREADCRUMB -->
-  <nav aria-label="breadcrumb" style="font-size:.85rem; color:#888; margin-bottom:1rem;">
-    <a href="/">Home</a> &rsaquo;
-    <a href="/dizionario-fabbriano/">Dizionario Fabbriano</a> &rsaquo;
-    <span>Dario Fabbri</span>
+  <nav class="w3-bar" aria-label="Navigazione principale">
+    <a href="/dizionario-fabbriano/" class="w3-bar-item w3-mobile">Vocaboli</a>
+    <a href="/dizionario-fabbriano/citazioni.html" class="w3-bar-item w3-mobile">Citazioni</a>
+    <a href="/dizionario-fabbriano/biografia.html" class="w3-bar-item w3-mobile">Biografia</a>
+    <a href="/dizionario-fabbriano/proponi.html" class="w3-bar-item w3-mobile">Proponi un vocabolo</a>
   </nav>
+
+  <main class="bio-content">
 
   <!-- H1 — keyword primaria -->
   <h1>Dario Fabbri: Analista Geopolitico — Biografia, Libri e Metodo</h1>
@@ -322,6 +341,10 @@
     4. Infografica timeline carriera (da creare)
   =============================================
   -->
+
+  </main>
+
+  <footer id="main-footer"></footer>
 
 </body>
 </html>
