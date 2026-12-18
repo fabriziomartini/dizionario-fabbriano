@@ -178,7 +178,10 @@
     <script>
         (function () {
             // Indirizzo dell'API (progetto Vercel separato). Da aggiornare dopo la creazione del progetto.
-            var API_URL = 'https://dizionario-fabbriano-api.vercel.app/api/chiedi';
+            // Servita da Vercel (anteprima di test) usa la stessa origine; da GitHub Pages usa l'indirizzo assoluto.
+            var API_URL = /\.vercel\.app$/.test(location.hostname)
+                ? '/api/chiedi'
+                : 'https://dizionario-fabbriano-api.vercel.app/api/chiedi';
             var MAX = 300;
             var AVVISO = "Testo generato da un'AI nello stile di Dario Fabbri, non è Dario Fabbri e non ne rappresenta le opinioni.";
 
