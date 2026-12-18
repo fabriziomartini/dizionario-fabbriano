@@ -1,0 +1,9 @@
+{
+  "name": "dizionario-fabbriano-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API serverless (Vercel) per la chatbox di /analista/. Il sito resta statico su GitHub Pages.",
+  "scripts": { "test": "node --test tests/" },
+  "engines": { "node": ">=18" }
+}
