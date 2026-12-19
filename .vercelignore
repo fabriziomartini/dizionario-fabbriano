@@ -1,8 +1,8 @@
-# TEST (solo branch feature/analista-chatbox): il progetto Vercel serve anche /analista/ per provarla da telefono.
-# Da annullare prima del merge con: git revert <commit "Vercel serve anche /analista/">
-# Restano nel deploy: api/, lib/, package.json, vercel.json, analista/ (pagina, json, schede), css, img, footer.html.
-/*.html
-!/footer.html
+# Il progetto Vercel serve SOLO l'API: il sito statico resta su GitHub Pages.
+# Restano nel deploy: api/, lib/, package.json, vercel.json, analista/*.md.
+*.html
+css
+img
 robots.txt
 sitemap.xml
 README.md
@@ -10,3 +10,5 @@ README.md
 .git-crypt
 .gitattributes
 tests
+analista/index.html
+analista/risposte.json
