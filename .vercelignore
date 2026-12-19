@@ -1,0 +1,14 @@
+# Il progetto Vercel serve SOLO l'API: il sito statico resta su GitHub Pages.
+# Restano nel deploy: api/, lib/, package.json, vercel.json, analista/*.md.
+*.html
+css
+img
+robots.txt
+sitemap.xml
+README.md
+.env
+.git-crypt
+.gitattributes
+tests
+analista/index.html
+analista/risposte.json

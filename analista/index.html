@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analista alla Fabbri | Omaggio generato da AI | Dizionario Fabbriano</title>
+    <meta name="description" content="Fai una domanda a un'AI che scrive nello stile di Dario Fabbri. Non è Dario Fabbri e non rappresenta le sue opinioni: è un omaggio.">
+    <meta name="author" content="Fabrizio Martini">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fabriziomartini.github.io/dizionario-fabbriano/analista/">
+
+    <link rel="icon" type="image/x-icon" href="../img/foto-dario-fabbri.jpg">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+
+    <style>
+        /* Solo stili specifici di questa pagina: font/layout/colori dal sito (style.css) */
+        .avviso-ai {
+            background: #fff8e1;
+            border: 2px solid #d4ac0d;
+            border-left-width: 8px;
+            border-radius: 6px;
+            padding: 1rem 1.25rem;
+            margin: 0 0 1.5rem;
+            color: #3a3000;
+        }
+        .avviso-ai strong { color: #1a2a3a; }
+        .avviso-ai p { margin: 0; font-size: 1rem; text-align: left; color: inherit; }
+        .avviso-ai a { text-decoration: underline; }
+
+        #chat-form label { display: block; font-weight: 600; color: #1a2a3a; margin-bottom: .4rem; }
+        #domanda {
+            display: block;
+            width: 100%;
+            min-height: 96px;
+            padding: 12px 14px;
+            font: inherit;
+            font-size: 16px; /* 16px: evita lo zoom automatico su iPhone */
+            line-height: 1.5;
+            color: #333;
+            background: #fff;
+            border: 2px solid #c8cdd2;
+            border-radius: 6px;
+            resize: vertical;
+        }
+        #domanda:focus-visible { outline: 3px solid #d4ac0d; outline-offset: 1px; border-color: #1a2a3a; }
+        .chat-riga { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+        #contatore { font-size: .9rem; color: #6c757d; }
+        #contatore.limite { color: #8a1c1c; font-weight: 600; }
+        #invia {
+            background: #1a2a3a;
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            padding: 12px 26px;
+            font: inherit;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            min-height: 48px;
+        }
+        #invia:hover:not(:disabled) { background: #2c3e50; color: #ffd700; }
+        #invia:focus-visible { outline: 3px solid #d4ac0d; outline-offset: 2px; }
+        #invia:disabled { opacity: .6; cursor: wait; }
+
+        #esito { margin-top: 1.5rem; min-height: 1px; }
+        .stato { padding: 14px 18px; border-radius: 6px; font-size: 1rem; }
+        .stato.caricamento { background: #eef2f6; color: #1a2a3a; }
+        .stato.errore { background: #fdeeee; border-left: 5px solid #8a1c1c; color: #5c1111; }
+        .spinner {
+            display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px;
+            border: 3px solid #b7c2cd; border-top-color: #1a2a3a; border-radius: 50%;
+            animation: gira .9s linear infinite;
+        }
+        @keyframes gira { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+
+        .risposta {
+            background: #f8f9fa;
+            border-left: 5px solid #ffd700;
+            border-radius: 0 6px 6px 0;
+            padding: 16px 20px;
+        }
+        .risposta .eco { font-size: .9rem; color: #6c757d; margin: 0 0 .75rem; text-align: left; }
+        .risposta .testo-risposta { font-size: 1.1rem; color: #2c3e50; text-align: left; margin: 0 0 1rem; }
+        .risposta .avviso-risposta {
+            font-size: .9rem; color: #5a4a00; border-top: 1px solid #e0d9b0;
+            padding-top: .75rem; margin: 0; text-align: left;
+        }
+
+        .suggerimenti { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 10px; }
+        .suggerimento {
+            display: block; width: 100%; text-align: left; background: #fff;
+            border: 1px solid #e1e4e8; border-left: 5px solid #1a2a3a; border-radius: 6px;
+            padding: 12px 16px; font: inherit; font-size: 1rem; color: #1a2a3a; cursor: pointer;
+            transition: border-left-color .2s, box-shadow .2s;
+        }
+        .suggerimento:hover { border-left-color: #ffd700; box-shadow: 0 4px 10px rgba(0,0,0,.08); }
+        .suggerimento:focus-visible { outline: 3px solid #d4ac0d; outline-offset: 2px; }
+
+        #come-funziona h2 { border-bottom: 2px solid #e0e0e0; padding-bottom: .4rem; }
+        #come-funziona p, #come-funziona li { font-size: 1rem; text-align: left; }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('../footer.html')
+                .then(function (response) {
+                    if (!response.ok) throw new Error('Errore nel caricamento');
+                    return response.text();
+                })
+                .then(function (html) {
+                    document.getElementById('main-footer').innerHTML = html;
+                })
+                .catch(function (error) { console.error('Errore footer:', error); });
+        });
+    </script>
+</head>
+
+<body>
+
+    <nav class="w3-bar" aria-label="Navigazione principale">
+        <a href="/dizionario-fabbriano/" class="w3-bar-item w3-mobile">Vocaboli</a>
+        <a href="/dizionario-fabbriano/citazioni.html" class="w3-bar-item w3-mobile">Citazioni</a>
+        <a href="/dizionario-fabbriano/biografia.html" class="w3-bar-item w3-mobile">Biografia</a>
+        <a href="/dizionario-fabbriano/analista/" class="w3-bar-item w3-mobile" aria-current="page">Chiedi all'analista</a>
+        <a href="/dizionario-fabbriano/proponi.html" class="w3-bar-item w3-mobile">Proponi un vocabolo</a>
+    </nav>
+
+    <main class="w3-container">
+        <article class="blurb">
+            <header>
+                <h1>Analista alla Fabbri</h1>
+                <p class="w3-large">Fai una domanda a un'AI che prova a imitare il metodo e il lessico di Dario Fabbri.</p>
+            </header>
+
+            <div class="avviso-ai" role="note" aria-label="Avviso importante">
+                <p><strong>Attenzione.</strong> Testo generato da un'AI nello stile di Dario Fabbri: <strong>non è Dario Fabbri e non ne rappresenta le opinioni</strong>. È un omaggio, quasi una parodia di stile. <a href="#come-funziona">Come funziona</a>.</p>
+            </div>
+
+            <section aria-labelledby="titolo-chiedi">
+                <h2 id="titolo-chiedi">La tua domanda</h2>
+                <noscript><p>Per usare la chatbox serve JavaScript abilitato.</p></noscript>
+                <form id="chat-form" novalidate>
+                    <label for="domanda">Scrivi una domanda di geopolitica (massimo 300 caratteri)</label>
+                    <textarea id="domanda" name="domanda" maxlength="300" rows="3" autocomplete="off" aria-describedby="contatore"></textarea>
+                    <div class="chat-riga">
+                        <span id="contatore" aria-live="off">0/300</span>
+                        <button type="submit" id="invia">Chiedi all'analista</button>
+                    </div>
+                </form>
+                <div id="esito" aria-live="polite" aria-atomic="true"></div>
+            </section>
+
+            <section aria-labelledby="titolo-suggerimenti">
+                <h2 id="titolo-suggerimenti">Oppure parti da una di queste</h2>
+                <ul class="suggerimenti" id="elenco-suggerimenti"></ul>
+            </section>
+
+            <section id="come-funziona" aria-labelledby="titolo-come-funziona">
+                <h2 id="titolo-come-funziona">Come funziona</h2>
+                <ul>
+                    <li>L'<strong>Analista alla Fabbri</strong> è un omaggio generato da un'intelligenza artificiale. Non è Dario Fabbri e non ha alcun legame con lui.</li>
+                    <li>La risposta viene <strong>generata al momento</strong> da un modello AI (Cloudflare Workers AI), guidato da una scheda di stile ricavata dal materiale di questo sito: lessico, citazioni e modi di dire. Non usa trascrizioni, video o libri.</li>
+                    <li>Il testo della tua domanda viene inviato al servizio per generare la risposta. Questo sito non lo salva e non conserva nessuna cronologia.</li>
+                    <li>Il servizio è gratuito e ha dei limiti: poche domande ogni dieci minuti per persona e un tetto giornaliero complessivo. Se sono esauriti, riprova più tardi.</li>
+                    <li>L'analista non commenta la cronaca recente, non fa previsioni su fatti in corso e non parla di persone private.</li>
+                    <li>I testi sono parafrasi nello spirito del metodo, <strong>non citazioni</strong>, e non vanno attribuiti a Fabbri. Può sbagliare: non usarlo come fonte.</li>
+                    <li>Sono solo testi: nessuna voce, nessuna immagine clonata.</li>
+                </ul>
+                <p><a href="/dizionario-fabbriano/">Torna al glossario</a></p>
+            </section>
+        </article>
+    </main>
+
+    <footer id="main-footer"></footer>
+
+    <script>
+        (function () {
+            // Indirizzo dell'API (funzione serverless sul progetto Vercel; il sito resta su GitHub Pages).
+            var API_URL = 'https://dizionario-fabbriano.vercel.app/api/chiedi';
+            var MAX = 300;
+            var AVVISO = "Testo generato da un'AI nello stile di Dario Fabbri, non è Dario Fabbri e non ne rappresenta le opinioni.";
+
+            var form = document.getElementById('chat-form');
+            var campo = document.getElementById('domanda');
+            var contatore = document.getElementById('contatore');
+            var bottone = document.getElementById('invia');
+            var esito = document.getElementById('esito');
+            var suggerimenti = document.getElementById('elenco-suggerimenti');
+            var inCorso = false;
+
+            function aggiornaContatore() {
+                contatore.textContent = campo.value.length + '/' + MAX;
+                contatore.classList.toggle('limite', campo.value.length >= MAX);
+            }
+            campo.addEventListener('input', aggiornaContatore);
+
+            function mostra(tipo, testo) {
+                esito.textContent = '';
+                var box = document.createElement('div');
+                box.className = 'stato ' + tipo;
+                if (tipo === 'caricamento') {
+                    var sp = document.createElement('span');
+                    sp.className = 'spinner';
+                    sp.setAttribute('aria-hidden', 'true');
+                    box.appendChild(sp);
+                }
+                box.appendChild(document.createTextNode(testo));
+                if (tipo === 'errore') box.setAttribute('role', 'alert');
+                esito.appendChild(box);
+            }
+
+            function mostraRisposta(domanda, testo) {
+                esito.textContent = '';
+                var box = document.createElement('div');
+                box.className = 'risposta';
+
+                var eco = document.createElement('p');
+                eco.className = 'eco';
+                eco.textContent = 'Domanda: ' + domanda;
+                box.appendChild(eco);
+
+                testo.split(/\n{2,}/).forEach(function (par) {
+                    if (!par.trim()) return;
+                    var p = document.createElement('p');
+                    p.className = 'testo-risposta';
+                    p.textContent = par.trim();
+                    box.appendChild(p);
+                });
+
+                var avv = document.createElement('p');
+                avv.className = 'avviso-risposta';
+                avv.textContent = AVVISO;
+                box.appendChild(avv);
+
+                esito.appendChild(box);
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            function imposta(occupato) {
+                inCorso = occupato;
+                bottone.disabled = occupato;
+                bottone.textContent = occupato ? 'Sto scrivendo…' : "Chiedi all'analista";
+                esito.setAttribute('aria-busy', String(occupato));
+            }
+
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                if (inCorso) return;
+                var domanda = campo.value.replace(/\s+/g, ' ').trim();
+                if (domanda.length < 3) { mostra('errore', 'Scrivi una domanda, oppure scegline una dall\'elenco.'); campo.focus(); return; }
+                if (domanda.length > MAX) { mostra('errore', 'La domanda è troppo lunga: massimo ' + MAX + ' caratteri.'); return; }
+
+                imposta(true);
+                mostra('caricamento', "L'analista sta scrivendo…");
+
+                var ctrl = new AbortController();
+                var timer = setTimeout(function () { ctrl.abort(); }, 45000);
+
+                fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ domanda: domanda }),
+                    signal: ctrl.signal
+                })
+                    .then(function (r) {
+                        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, json: j }; });
+                    })
+                    .then(function (r) {
+                        if (r.ok && r.json.risposta) { mostraRisposta(domanda, r.json.risposta); return; }
+                        var msg = r.json && r.json.error;
+                        if (!msg) msg = r.status === 429 ? 'Troppe richieste: riprova più tardi.' : 'Qualcosa è andato storto: riprova tra poco.';
+                        mostra('errore', msg);
+                    })
+                    .catch(function (e) {
+                        mostra('errore', e && e.name === 'AbortError'
+                            ? "L'analista ci mette troppo: riprova tra poco."
+                            : 'Non riesco a raggiungere il servizio. Controlla la connessione e riprova.');
+                    })
+                    .then(function () { clearTimeout(timer); imposta(false); });
+            });
+
+            // Le 12 domande restano come suggerimenti: riempiono il campo, senza inviare.
+            fetch('risposte.json')
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(function (voci) {
+                    voci.forEach(function (voce) {
+                        var li = document.createElement('li');
+                        var b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'suggerimento';
+                        b.textContent = voce.domanda;
+                        b.addEventListener('click', function () {
+                            campo.value = voce.domanda.slice(0, MAX);
+                            aggiornaContatore();
+                            campo.focus();
+                            campo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        });
+                        li.appendChild(b);
+                        suggerimenti.appendChild(li);
+                    });
+                })
+                .catch(function (e) { console.error('Errore suggerimenti:', e); });
+        })();
+    </script>
+
+</body>
+</html>
