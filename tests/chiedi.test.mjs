@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/chiedi.js';
-import { cleanQuestion, buildSystem, trimToSentence, outputProblem, getConfig, corsHeaders } from '../lib/analista-core.js';
+import { tidy, cleanQuestion, buildSystem, trimToSentence, outputProblem, getConfig, corsHeaders } from '../lib/analista-core.js';
 
 const SITE = 'https://fabriziomartini.github.io';
 const realFetch = globalThis.fetch;
@@ -138,6 +138,8 @@ test('nessun log del testo delle domande', async () => {
 });
 
 test('funzioni pure', () => {
+  assert.equal(tidy('Prima parte.\n\nE mi taccio.\nTesto scritto da un\'AI nello stile di Dario Fabbri, non è Dario Fabbri e non rappresenta le sue opinioni.'), 'Prima parte.\n\nE mi taccio.');
+  assert.equal(tidy('Un testo scritto bene dall\'AI non serve.\nSeconda riga.'), 'Un testo scritto bene dall\'AI non serve.\nSeconda riga.');
   assert.equal(cleanQuestion('  ciao   mondo \n\n x ').text, 'ciao mondo x');
   assert.ok(cleanQuestion('x'.repeat(301)).error);
   assert.equal(trimToSentence('Prima frase completa e lunga abbastanza per contare davvero. Seconda tagliata a me'), 'Prima frase completa e lunga abbastanza per contare davvero.');
