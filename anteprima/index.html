@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Anteprima restyling | Dizionario Fabbriano</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6b3d'/%3E%3Cpath d='M18 26Q18 10 32 10Q46 10 46 26L45 38Q42 52 32 53Q22 52 19 38Z' fill='%23f1cfae' stroke='%231c1c1c' stroke-width='3'/%3E%3Cpath d='M22 28L30 30M34 30L42 28' stroke='%231c1c1c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4d6;--navy:#1f2a44;--hot:#ff6b3d;--teal:#3fb6a8;--ink:#1c1c1c;--card:#fffdf6;--r:14px;
+--h:'Bricolage Grotesque',system-ui,sans-serif;--b:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--b);-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.box{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.05;margin:0;color:var(--navy)}
+h1{font-size:clamp(2.3rem,9vw,3.8rem)}
+h2{font-size:clamp(1.6rem,6vw,2.2rem);margin-bottom:14px}
+.tag{display:inline-block;font:700 12px/1 var(--b);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+
+nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;color:#fff4d6;text-decoration:none;font:700 15px var(--b);padding:9px 13px;border-radius:999px}
+nav a[aria-current]{background:var(--hot);color:var(--ink)}
+nav a:hover{background:rgba(255,255,255,.14)}
+nav a[aria-current]:hover{background:var(--hot)}
+
+.hero{padding:28px 0 8px}
+.hero p.lead{font-size:1.1rem;max-width:34em;margin:10px 0 0}
+.avviso{margin:18px 0 6px;padding:12px 14px;background:#d9f3ef;border:2.5px solid var(--ink);border-radius:var(--r);font-size:15px}
+.avviso b{font-family:var(--h);font-size:1.05em}
+
+.stage{margin:22px 0;padding:16px}
+.talk{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.pers{text-align:center}
+.pers svg{width:100%;height:auto;display:block}
+.pers small{display:block;font-size:11px;line-height:1.25;margin-top:4px;color:#444}
+.say.talking .pers svg,.talking .pers svg{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px) rotate(-1deg)}}
+.bubble{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);padding:12px 14px;min-height:104px}
+.bubble::before{content:"";position:absolute;left:-12px;top:26px;width:18px;height:18px;background:#fff;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.bubble .tag{background:var(--hot);margin-bottom:8px}
+.bubble p{margin:0}
+.cursor::after{content:"▍";animation:bl 1s steps(2) infinite;margin-left:1px}
+@keyframes bl{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{font:500 15px/1.25 var(--b);text-align:left;padding:9px 12px;background:#fff;border:2px solid var(--ink);border-radius:12px;cursor:pointer;color:var(--ink)}
+.chip:hover,.chip:focus-visible{background:var(--teal);outline:none}
+form.ask{display:flex;gap:8px}
+input[type=search],input[type=text]{flex:1;min-width:0;font:400 17px var(--b);padding:12px 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid var(--teal);outline-offset:1px}
+.btn{font:700 16px var(--b);padding:12px 16px;background:var(--hot);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.demo{font-size:13px;color:#555;margin:8px 0 0}
+
+section{padding:20px 0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.term{padding:10px 12px;font:500 16px/1.25 var(--b);background:var(--card);border:2px solid var(--ink);border-radius:12px;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.term:hover,.term[aria-expanded=true]{background:#ffd9c9}
+.term .d{display:none;font-size:14px;margin-top:6px;color:#333}
+.term[aria-expanded=true] .d{display:block}
+.count{font-size:14px;color:#555;margin:8px 0 0}
+
+.duo{display:grid;gap:16px}
+@media(min-width:700px){.duo{grid-template-columns:1fr 1fr}.talk{grid-template-columns:150px 1fr}}
+.vera{padding:16px;background:var(--navy);color:#fff4d6;border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink)}
+.vera .tag{background:#fff4d6;color:var(--ink)}
+.vera blockquote{margin:12px 0 0;font:500 1.25rem/1.35 var(--h)}
+.vera cite{display:block;margin-top:10px;font:400 13px var(--b);opacity:.8}
+.gen{padding:16px;background:#fff;border:2.5px dashed var(--ink);border-radius:var(--r)}
+.gen .tag{background:var(--hot)}
+.gen p{margin:12px 0 0;font-style:italic}
+
+footer{margin-top:20px;padding:22px 0 40px;border-top:3px solid var(--ink);font-size:14px}
+@media(prefers-reduced-motion:reduce){.talking .pers svg,.cursor::after{animation:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigazione principale"><div class="wrap">
+<a href="../index.html">Vocaboli</a><a href="../citazioni.html">Citazioni</a><a href="../biografia.html">Biografia</a><a href="#chiedi" aria-current="page">Chiedi all'analista</a><a href="../proponi.html">Proponi un vocabolo</a>
+</div></nav>
+
+<main class="wrap">
+<header class="hero">
+<span class="tag">Anteprima restyling · direzione C</span>
+<h1 style="margin-top:12px">Dizionario<br>Fabbriano</h1>
+<p class="lead">Il glossario e le citazioni di un certo modo di leggere il mondo. E un analista di carta che prova a rispondere alle tue domande.</p>
+<div class="avviso" role="note"><b>Progetto di fan, in forma di parodia.</b> Il personaggio è una caricatura disegnata a mano. Il bot è un'imitazione di stile generata da un'intelligenza artificiale: le sue risposte non sono dichiarazioni di Dario Fabbri e non vanno prese come sue citazioni.</div>
+</header>
+
+<section id="chiedi" aria-labelledby="t-chiedi">
+<h2 id="t-chiedi">Chiedi all'analista</h2>
+<div class="box stage" id="stage">
+<div class="talk">
+<div class="pers"><div id="avatar" aria-hidden="true"></div><small>Caricatura generata,<br>non è Dario Fabbri</small></div>
+<div class="bubble" aria-live="polite"><span class="tag">Risposta generata dall'AI</span><p id="out">Scegli una domanda qui sotto o scrivine una tua.</p></div>
+</div>
+<div class="chips" id="chips"></div>
+<form class="ask" id="ask"><input type="text" id="q" maxlength="300" placeholder="Scrivi la tua domanda" aria-label="La tua domanda" autocomplete="off"><button class="btn" type="submit">Chiedi</button></form>
+<p class="demo">Anteprima grafica: il testo della risposta è di prova e non chiama il vero bot.</p>
+</div>
+</section>
+
+<section aria-labelledby="t-dist">
+<h2 id="t-dist">Vero o generato?</h2>
+<div class="duo">
+<div class="vera"><span class="tag">Citazione vera</span><blockquote>"Pechino, a differenza di Washington, è una potenza regionale."</blockquote><cite>Dal glossario del sito</cite></div>
+<div class="gen"><span class="tag">Generato dall'AI</span><p>Testo di prova: così apparirà una risposta del bot nelle pagine. Cornice tratteggiata, niente virgolette, etichetta sempre visibile.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="t-voc">
+<h2 id="t-voc">Vocaboli</h2>
+<input type="search" id="cerca" placeholder="Cerca un termine, per esempio «atavico»" aria-label="Cerca un termine">
+<p class="count" id="count"></p>
+<div class="terms" id="terms"></div>
+<p class="demo">Tre definizioni sono di prova, per mostrare la scheda aperta. Le altre arrivano con la fase dei contenuti.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Dizionario Fabbriano è un progetto di fan e parodia, non affiliato a Dario Fabbri. Le citazioni vere sono raccolte dal sito; ciò che scrive il bot è generato automaticamente.</div></footer>
+
+<script>
+var K='#1c1c1c',X=['pensa','sopracciglio','sorride'];
+function face(e){
+ var b='stroke="'+K+'" stroke-width="5" stroke-linecap="round" fill="none"',s='';
+ s+='<path d="M14 170 L24 124 Q70 104 116 124 L126 170 Z" fill="#1f2a44" stroke="#12192b" stroke-width="2"/><rect x="60" y="96" width="20" height="22" fill="#e6bf9c"/><path d="M52 112 L70 144 L88 112 Q70 120 52 112 Z" fill="#a9c9ea" stroke="#12192b" stroke-width="1.5"/>';
+ s+='<ellipse cx="41" cy="65" rx="6" ry="11" fill="#e8c09b" stroke="'+K+'" stroke-width="2"/><ellipse cx="99" cy="65" rx="6" ry="11" fill="#e8c09b" stroke="'+K+'" stroke-width="2"/>';
+ s+='<path d="M41 52Q41 20 70 20Q99 20 99 52L98 74Q92 104 70 106Q48 104 42 74Z" fill="#f1cfae" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M52 30Q62 24 74 26" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>';
+ var px=e==0?1.5:0,py=e==0?-1:0;
+ s+='<ellipse cx="58" cy="63" rx="5" ry="'+(e==1?3:2.2)+'" fill="#fff" stroke="'+K+'" stroke-width="1.6"/><ellipse cx="82" cy="63" rx="5" ry="3.2" fill="#fff" stroke="'+K+'" stroke-width="1.6"/><circle cx="'+(58+px)+'" cy="'+(63+py)+'" r="2.2" fill="'+K+'"/><circle cx="'+(82+px)+'" cy="'+(63+py)+'" r="2.2" fill="'+K+'"/>';
+ s+='<path d="M70 66L66 82Q70 85 75 82" stroke="'+K+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+ if(e==0)s+='<path d="M49 53L65 57" '+b+'/><path d="M75 57L91 53" '+b+'/><path d="M61 92L79 92" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/><circle cx="118" cy="34" r="3" fill="#9aa3b2"/><circle cx="126" cy="22" r="4.5" fill="#9aa3b2"/>';
+ if(e==1)s+='<path d="M49 55L65 54" '+b+'/><path d="M75 49Q86 36 94 47" '+b+'/><path d="M60 93Q71 97 82 88" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round" fill="none"/>';
+ if(e==2)s+='<path d="M49 55Q57 48 65 53" '+b+'/><path d="M75 53Q83 48 91 55" '+b+'/><path d="M57 89Q70 102 83 89" fill="#fff" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>';
+ return '<svg viewBox="0 0 140 170" role="img" aria-label="Avatar: '+X[e]+'">'+s+'</svg>';
+}
+var av=document.getElementById('avatar'),out=document.getElementById('out'),stage=document.getElementById('stage'),timer=null;
+function setFace(e){av.innerHTML=face(e)}
+setFace(2);
+
+var DEMO="Testo di prova per l'anteprima grafica. Qui comparirà, parola dopo parola, la risposta generata dal bot: un paragrafo o due, con il tono dell'analista e le sue categorie ricorrenti. Quando non ha basi, dirà con stile che non può rispondere.";
+function say(question){
+ clearInterval(timer);
+ stage.classList.remove('talking');
+ setFace(0);out.classList.add('cursor');out.textContent='L\'analista ci pensa…';
+ setTimeout(function(){
+  var i=0,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  stage.classList.add('talking');out.textContent='';setFace(1);
+  if(reduced){out.textContent=DEMO;out.classList.remove('cursor');stage.classList.remove('talking');setFace(2);return;}
+  timer=setInterval(function(){
+   i+=2;out.textContent=DEMO.slice(0,i);
+   if(i===80)setFace(2);
+   if(i>=DEMO.length){clearInterval(timer);out.classList.remove('cursor');stage.classList.remove('talking');setFace(2);}
+  },28);
+ },1100);
+}
+var QS=["Perché le potenze del mare e quelle di terra ragionano in modo diverso?","Perché la Russia non rinuncia al suo «estero vicino»?","Perché la Cina viene vista come inevitabile?","Gli Stati Uniti sono una nazione o una somma di comunità?"];
+var chips=document.getElementById('chips');
+QS.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.onclick=function(){document.getElementById('q').value='';say(t)};chips.appendChild(b)});
+document.getElementById('ask').onsubmit=function(ev){ev.preventDefault();var v=document.getElementById('q');if(v.value.trim().length<3){v.focus();return}say(v.value);v.value=''};
+
+var T=["Accezione","Afflato","Allogeno","Alterità","Amenità","Ancestrale","Ancillare","Anelare","Atavico","Autocefalia","Autocrazia","Ballon d'essai","Bemolle","Carsico","Caveat","Cifra antropologica","Clientes","Coeva","Cogente","Congere","Contezza","Convitato di pietra","Damnatio memoriae","Desiderata","Dizione","Economicistico","Ecumenico","Egemone","Élite geopolitica","Epigono","Estero vicino","Etnogenesi","Ex abrupto","Fatica imperiale","Filogenesi","Fisiologico","Flutto","Giaciglio","Insurrezione latente e patente","Iperuranio","Irenico","Laboratori geopolitici","Lasco","Lunare","Madre panslava","Mediamente senescente","Mediamente","Metonimia","Milieu culturale","Obtorto collo","Omofonia","Ondivago","Onirico","Orografico","Palingenesi","Planisfero","Post storicismo","Prodromo","Rivierasco","Rovesciare il campo","Scombiccherato","Sofisticazione","Talassocratico","Talassocrazia","Tellurgico","Terragneo","Traiettoria di una collettività","Traiettoria imperiale","Ventre dell'Europa","Vestigia","Vulgata"];
+var D={"Atavico":"Che viene da molto lontano nel tempo e si ripete. (definizione di prova)","Talassocrazia":"Potenza che fonda la propria forza sul mare e sulle rotte. (definizione di prova)","Tellurgico":"Legato alla terra e al dominio dello spazio continentale. (definizione di prova)"};
+var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+var box=document.getElementById('terms'),cnt=document.getElementById('count');
+function draw(f){
+ var n=norm(f||''),l=T.filter(function(t){return norm(t).indexOf(n)>-1});
+ box.innerHTML='';
+ l.forEach(function(t){var b=document.createElement('button');b.className='term';b.setAttribute('aria-expanded','false');b.textContent=t;
+  if(D[t]){var d=document.createElement('span');d.className='d';d.textContent=D[t];b.appendChild(d);b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')}}
+  box.appendChild(b)});
+ cnt.textContent=l.length+(l.length===1?' termine':' termini');
+}
+document.getElementById('cerca').oninput=function(){draw(this.value)};draw('');
+</script>
+</body>
+</html>
