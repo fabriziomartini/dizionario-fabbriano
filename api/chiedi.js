@@ -40,7 +40,7 @@ async function callModel({ system, user, cfg }) {
           model,
           messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
           max_tokens: cfg.maxTokens,
-          temperature: 0.7,
+          temperature: cfg.temperature,
         }),
         signal: AbortSignal.timeout(25_000),
       });
