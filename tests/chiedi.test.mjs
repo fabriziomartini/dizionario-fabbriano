@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/chiedi.js';
-import { cleanQuestion, buildSystem, trimToSentence, outputProblem, copiaEsempi, SOFT, getConfig, corsHeaders } from '../lib/analista-core.js';
+import { cleanQuestion, buildSystem, trimToSentence, variaChiusura, MAX_OUTPUT, outputProblem, copiaEsempi, SOFT, getConfig, corsHeaders } from '../lib/analista-core.js';
 
 const SITE = 'https://fabriziomartini.github.io';
 const realFetch = globalThis.fetch;
@@ -52,14 +52,14 @@ test('CORS: OPTIONS e POST da altro dominio → 403 senza header CORS', async ()
 });
 test('metodo GET → 405', async () => { setup(); assert.equal((await call({ method: 'GET' })).status, 405); });
 
-test('domanda valida → 200 con risposta; chiamata a Cloudflare con max_tokens 300 e prompt corretto', async () => {
+test('domanda valida → 200 con risposta; chiamata a Cloudflare con max_tokens 240 e prompt corretto', async () => {
   setup();
   const r = await call();
   assert.equal(r.status, 200);
   assert.ok(r.json.risposta.length > 20);
   assert.equal(r.headers['Access-Control-Allow-Origin'], SITE);
   const sent = JSON.parse(calls[0].opts.body);
-  assert.equal(sent.max_tokens, 300);
+  assert.equal(sent.max_tokens, 240);
   assert.match(calls[0].url, /accounts\/acc\/ai\/v1\/chat\/completions$/);
   assert.equal(calls[0].opts.headers.Authorization, 'Bearer tok');
   assert.match(sent.messages[0].content, /REGOLE FISSE/);
@@ -240,4 +240,17 @@ test('temperatura: default 0.9, configurabile e con tetto', () => {
 test('le note sul meccanismo comico degli esempi non devono trapelare', () => {
   assert.equal(outputProblem('Siamo una provincia, poverini. [Perché fa ridere: il paragone domestico.]'), 'prompt');
   assert.equal(outputProblem('Siamo una provincia comoda, poverini, e ci piace così. Meccanismo: rovesciamento.'), 'prompt');
+});
+
+test('«E mi taccio.» resta in circa una risposta su tre, a sorte', () => {
+  const base = 'La geopolitica è una cosa seria, mediamente, e nessuno la studia davvero. E mi taccio.';
+  assert.equal(variaChiusura(base, () => 0.1), base); // sorte favorevole: resta
+  assert.equal(variaChiusura(base, () => 0.9), 'La geopolitica è una cosa seria, mediamente, e nessuno la studia davvero.');
+  assert.equal(variaChiusura('Nessun tic qui.', () => 0.9), 'Nessun tic qui.');
+  assert.equal(variaChiusura('Sì. E mi taccio.', () => 0.9), 'Sì. E mi taccio.'); // non svuota una risposta cortissima
+});
+
+test('limiti di lunghezza: 240 token, 800 caratteri', () => {
+  assert.equal(getConfig({}).maxTokens, 240);
+  assert.equal(MAX_OUTPUT, 800);
 });
