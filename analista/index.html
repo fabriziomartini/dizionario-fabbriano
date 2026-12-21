@@ -45,7 +45,7 @@
 
     <main class="wrap largo">
         <header class="hero">
-            <h1>Analista<br>alla Fabbri</h1>
+            <h1>Analista <br>alla Fabbri</h1>
             <p class="lead">Fai una domanda a un'AI che prova a imitare il metodo e il lessico di Dario Fabbri.</p>
             <div class="avviso" role="note"><b>Progetto di fan, in forma di parodia.</b> Il personaggio è una caricatura disegnata a mano. Il bot è un'imitazione di stile generata da un'intelligenza artificiale: <b>le sue risposte non sono dichiarazioni di Dario Fabbri</b> e non vanno prese come sue citazioni. <a href="#come-funziona">Come funziona</a>.</div>
         </header>
@@ -54,24 +54,25 @@
             <h2 id="titolo-chiedi">Chiedi all'analista</h2>
             <noscript><p>Per usare la chatbox serve JavaScript abilitato.</p></noscript>
             <div class="box stage" id="stage">
-                <div class="talk">
+                <form class="ask" id="chat-form" novalidate style="margin:0 0 4px">
+                    <input type="text" id="domanda" name="domanda" maxlength="300" placeholder="Chiedimi qualsiasi cosa…" aria-label="Scrivi la tua domanda: qualsiasi argomento (massimo 300 caratteri)" autocomplete="off" enterkeyhint="send" aria-describedby="contatore">
+                    <button class="btn" type="submit" id="invia">Chiedi</button>
+                </form>
+                <p class="contatore" id="contatore" aria-live="off">0/300</p>
+                <div class="talk" style="margin-top:14px">
                     <div class="pers"><div id="avatar" aria-hidden="true"></div><small>Caricatura generata,<br>non è Dario Fabbri</small></div>
                     <div class="bubble" id="bubble" aria-live="polite" aria-atomic="false">
                         <span class="tag">Risposta generata dall'AI</span>
-                        <div id="out"><p>Scegli una domanda qui sotto o scrivine una tua.</p></div>
+                        <div id="out"><p>Chiedimi quello che vuoi, non solo di geopolitica: calcio, amore, lavoro, cucina. Ti rispondo a modo mio.</p></div>
                         <div class="azioni" id="azioni" hidden></div>
                     </div>
                 </div>
 
+                <p class="oppure">Oppure parti da una di queste:</p>
                 <div class="chips" id="chips" role="group" aria-label="Domande suggerite"></div>
                 <div class="chips chips-altre" id="chips-altre" hidden role="group" aria-label="Altre domande suggerite"></div>
                 <button type="button" class="chip-altre" id="altre" hidden aria-expanded="false" aria-controls="chips-altre">Altre domande</button>
 
-                <form class="ask" id="chat-form" novalidate style="margin-top:14px">
-                    <input type="text" id="domanda" name="domanda" maxlength="300" placeholder="Scrivi la tua domanda di geopolitica" aria-label="La tua domanda (massimo 300 caratteri)" autocomplete="off" enterkeyhint="send" aria-describedby="contatore">
-                    <button class="btn" type="submit" id="invia">Chiedi</button>
-                </form>
-                <p class="contatore" id="contatore" aria-live="off">0/300</p>
             </div>
         </section>
 

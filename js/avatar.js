@@ -12,6 +12,7 @@ function face(e,m){
  s+='<path d="M60 96 L60 120 Q70 127 80 120 L80 96 Z" fill="#e6bf9c"/>';
  s+='<path d="M49 119 L70 154 L91 119 L82 112 L70 128 L58 112 Z" fill="#a9c9ea" stroke="#12192b" stroke-width="1.5" stroke-linejoin="round"/>';
  s+='<path d="M49 119 L62 170 M91 119 L78 170" stroke="#12192b" stroke-width="2" fill="none"/><rect x="80" y="140" width="4" height="8" rx="2" fill="#12192b"/>';
+ s+='<g transform="translate(-7 0) scale(1.1 1)">';
  // orecchie, testa allungata e affusolata verso il mento
  s+='<ellipse cx="44" cy="64" rx="5.5" ry="11" fill="#e8c09b" stroke="'+K+'" stroke-width="2"/><ellipse cx="96" cy="64" rx="5.5" ry="11" fill="#e8c09b" stroke="'+K+'" stroke-width="2"/>';
  s+='<path d="M45 48Q45 12 70 12Q95 12 95 48L94 72Q91 104 70 113Q49 104 46 72Z" fill="#f1cfae" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M54 24Q62 17 75 19" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>';
@@ -28,5 +29,6 @@ function face(e,m){
  if(e==2)s+='<path d="M51 56Q58 50 66 54" '+b+'/><path d="M74 54Q82 50 89 56" '+b+'/>'+(m?mo:'<path d="M58 91Q70 103 82 91" fill="#fff" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>');
  if(e==3)s+='<path d="M51 56L66 55" '+b+'/><path d="M74 52Q83 43 91 50" '+b+'/>'+(m?mo:line('M60 95Q69 97 74 95Q79 92 82 88'));
  if(e==4)s+='<path d="M51 51Q58 47 66 53" '+b+'/><path d="M74 53Q82 47 89 51" '+b+'/>'+(m?mo:line('M61 96Q66 91 70 95Q75 99 80 94'))+'<path d="M99 36q3 -8 9 -4" stroke="#9aa3b2" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="104" cy="46" r="2" fill="#9aa3b2"/>';
+ s+='</g>';
  return '<svg viewBox="0 0 140 170" role="img" aria-label="Avatar: '+X[e]+'">'+s+'</svg>';
 }

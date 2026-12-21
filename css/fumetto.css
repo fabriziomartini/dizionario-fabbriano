@@ -112,6 +112,10 @@ input:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:1px}
 .chips-altre[hidden]{display:none}
 .chip-altre{font:700 14px var(--b);min-height:44px;background:transparent;border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink)}
 form.ask{display:flex;gap:8px}
+form.ask input{font-size:19px;padding:15px 16px;border-width:3px}
+form.ask .btn{padding:14px 24px;font-size:18px}
+.oppure{margin:14px 0 0;font:700 14px var(--b);color:#444}
+.oppure+.chips{margin-top:8px}
 form.ask .btn{flex:none}
 .contatore{font-size:13px;color:#555;margin:6px 0 0;text-align:right}
 .contatore.limite{color:#8a1c1c;font-weight:700}
@@ -128,6 +132,10 @@ footer p{margin:0 0 .5em}
  .azioni{position:static}
 }
 @media(min-width:700px){
+ .hero{text-align:center;padding:18px 0 0}
+ .hero h1 br{display:none}
+ .hero .lead{max-width:none;margin:8px auto 0}
+ .chips{justify-content:center}
  .duo{grid-template-columns:1fr 1fr}
  .pers svg{width:min(380px,100%)}
  .bubble{min-height:300px;padding:30px 36px;font-size:1.3rem;line-height:1.6;border-radius:40px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;justify-content:center}
@@ -139,8 +147,8 @@ footer p{margin:0 0 .5em}
 
 @media(min-width:1000px){
  .wrap.largo{max-width:1180px}
- .talk{grid-template-columns:420px 1fr;gap:44px;align-items:center}
+ .talk{grid-template-columns:360px 1fr;gap:40px;align-items:center}
  .pers svg{width:100%}
- .bubble{min-height:460px;padding:38px 46px;font-size:1.45rem}
+ .bubble{min-height:400px;padding:36px 44px;font-size:1.4rem}
  .bubble::before{left:-14px;margin-left:0;top:calc(50% - 10px);border-top:0;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
 }
