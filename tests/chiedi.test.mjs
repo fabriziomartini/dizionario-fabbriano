@@ -188,6 +188,9 @@ test('outputProblem: scarta finte citazioni, rimandi a fonti, elenchi e testi tr
   assert.equal(outputProblem('Dal materiale che ho emerge che i popoli si muovono per paura.'), 'fonti');
   assert.equal(outputProblem('Ecco i punti:\n- il mare conta\n- la terra pure, ovviamente'), 'elenco');
   assert.equal(outputProblem('Le montagne contano. '.repeat(200)), 'troppo-lunga');
+  assert.equal(outputProblem('Gli italiani amano il calcio. Come ogni provincia. Insomma, il calcio è il nostro impero.'), 'riassunto');
+  assert.equal(outputProblem('Il nucleo del metodo è guardare dal basso. Poi si ride, per carità, del solito paragone.'), 'lessico-recitato');
+  assert.equal(outputProblem('Gli italiani amano il calcio come una provincia ama l\'impero. Poverini, credono di giocare.'), null);
   assert.equal(outputProblem('Le montagne contano perché difendersi dall\'alto è la scelta di ogni popolo, quando può.'), null);
 });
 
