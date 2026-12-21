@@ -1,29 +1,59 @@
 #!/usr/bin/env node
-// Confronta i modelli Cloudflare Workers AI sulle stesse domande, con il prompt vero del bot.
-// Non salva nulla e non legge file del repo con segreti: il token si passa solo come variabile d'ambiente.
+// Confronta modelli di fornitori diversi sulle stesse domande, con il prompt vero del bot (scheda + esempi + fonti).
+// Il fornitore si capisce dal nome del modello: «@cf/...» Cloudflare, «claude-...» Anthropic, «deepseek-...» DeepSeek.
+// Le chiavi si passano solo come variabili d'ambiente (mai nel repo), e servono solo per i fornitori che usi:
+//   CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY.
 //
-// Elenco dei modelli di testo disponibili sul tuo account:
+// Elenco dei modelli di testo Cloudflare del tuo account:
 //   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node scripts/confronta-modelli.mjs --lista
 // Confronto (modelli separati da virgola, domande opzionali dopo --):
-//   CLOUDFLARE_ACCOUNT_ID=... CLOUDFLARE_API_TOKEN=... node scripts/confronta-modelli.mjs @cf/meta/llama-3.3-70b-instruct-fp8-fast,@cf/... [-- "domanda 1" "domanda 2"]
-// Ogni chiamata consuma quota del piano gratuito (neuroni): meno modelli e domande, meno consumo.
+//   ... node scripts/confronta-modelli.mjs @cf/meta/llama-3.3-70b-instruct-fp8-fast,claude-haiku-5-5,deepseek-flash [-- "domanda 1" "domanda 2"]
+// Ogni chiamata consuma quota o credito: meno modelli e domande, meno consumo (5 domande x 3 modelli = 15 risposte brevi).
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSystem, buildUser, tidy, outputProblem } from '../lib/analista-core.js';
 import { loadFonti, searchFonti, fallbackPassages } from '../lib/fonti.js';
 
-const { CLOUDFLARE_ACCOUNT_ID: acc, CLOUDFLARE_API_TOKEN: tok } = process.env;
-if (!acc || !tok) { console.error('Servono CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN nell\'ambiente (non nel repo).'); process.exit(1); }
-const base = `https://api.cloudflare.com/client/v4/accounts/${acc}/ai`;
-const head = { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' };
+const E = process.env;
 const args = process.argv.slice(2);
+const cf = () => {
+  if (!E.CLOUDFLARE_ACCOUNT_ID || !E.CLOUDFLARE_API_TOKEN) throw new Error('mancano CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_API_TOKEN');
+  return { base: `https://api.cloudflare.com/client/v4/accounts/${E.CLOUDFLARE_ACCOUNT_ID}/ai`, head: { Authorization: `Bearer ${E.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' } };
+};
 
 if (args[0] === '--lista') {
+  const { base, head } = cf();
   const r = await fetch(`${base}/models/search?task=Text%20Generation&per_page=100`, { headers: head });
   const j = await r.json();
   if (!r.ok) { console.error('Errore', r.status, JSON.stringify(j.errors || j).slice(0, 300)); process.exit(1); }
   for (const m of j.result || []) console.log(m.name);
   process.exit(0);
+}
+
+/** Una chiamata a un modello: restituisce il testo. Lancia un errore con messaggio leggibile. */
+async function chiedi(model, system, user) {
+  const chat = async (url, headers, extra = {}) => {
+    const r = await fetch(url, { method: 'POST', headers, signal: AbortSignal.timeout(60_000),
+      body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_tokens: 300, temperature: 0.9, ...extra }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(`errore ${r.status} ${JSON.stringify(j.errors || j.error || j).slice(0, 200)}`);
+    return String(j?.choices?.[0]?.message?.content ?? '');
+  };
+  if (model.startsWith('claude-')) {
+    if (!E.ANTHROPIC_API_KEY) throw new Error('manca ANTHROPIC_API_KEY');
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: AbortSignal.timeout(60_000),
+      headers: { 'x-api-key': E.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model, max_tokens: 300, temperature: 0.9, system, messages: [{ role: 'user', content: user }] }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(`errore ${r.status} ${JSON.stringify(j.error || j).slice(0, 200)}`);
+    return (j.content || []).map((b) => b.text || '').join('');
+  }
+  if (model.startsWith('deepseek-')) {
+    if (!E.DEEPSEEK_API_KEY) throw new Error('manca DEEPSEEK_API_KEY');
+    return chat(E.DEEPSEEK_API_URL || 'https://api.deepseek.com/chat/completions', { Authorization: `Bearer ${E.DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' }, { thinking: { type: 'disabled' } });
+  }
+  const { base, head } = cf();
+  return chat(`${base}/v1/chat/completions`, head);
 }
 
 const sep = args.indexOf('--');
@@ -47,16 +77,9 @@ for (const model of modelli) {
     const user = buildUser(q, sp.length ? sp : fallbackPassages(fonti));
     const t0 = Date.now();
     try {
-      const r = await fetch(`${base}/v1/chat/completions`, {
-        method: 'POST', headers: head,
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], max_tokens: 300, temperature: 0.7 }),
-        signal: AbortSignal.timeout(60_000),
-      });
-      const j = await r.json();
-      if (!r.ok) { console.log(`\n> ${q}\n[errore ${r.status}] ${JSON.stringify(j.errors || j).slice(0, 200)}`); continue; }
-      const text = tidy(j?.choices?.[0]?.message?.content ?? '');
+      const text = tidy(await chiedi(model, system, user));
       const parole = text.split(/\s+/).filter(Boolean).length;
       console.log(`\n> ${q}  (${parole} parole, ${((Date.now() - t0) / 1000).toFixed(1)}s, filtro: ${outputProblem(text, ispirazione) || 'ok'})\n${text}`);
-    } catch (e) { console.log(`\n> ${q}\n[errore] ${e.message}`); }
+    } catch (e) { console.log(`\n> ${q}\n[${e.message}]`); }
   }
 }
