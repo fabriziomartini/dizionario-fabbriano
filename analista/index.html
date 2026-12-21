@@ -59,6 +59,7 @@
                     <div class="bubble" id="bubble" aria-live="polite" aria-atomic="false">
                         <span class="tag">Risposta generata dall'AI</span>
                         <div id="out"><p>Scegli una domanda qui sotto o scrivine una tua.</p></div>
+                        <div class="azioni" id="azioni" hidden></div>
                     </div>
                 </div>
 
@@ -67,7 +68,7 @@
                 <button type="button" class="chip-altre" id="altre" hidden aria-expanded="false" aria-controls="chips-altre">Altre domande</button>
 
                 <form class="ask" id="chat-form" novalidate style="margin-top:14px">
-                    <input type="text" id="domanda" name="domanda" maxlength="300" placeholder="Scrivi la tua domanda di geopolitica" aria-label="La tua domanda (massimo 300 caratteri)" autocomplete="off" aria-describedby="contatore">
+                    <input type="text" id="domanda" name="domanda" maxlength="300" placeholder="Scrivi la tua domanda di geopolitica" aria-label="La tua domanda (massimo 300 caratteri)" autocomplete="off" enterkeyhint="send" aria-describedby="contatore">
                     <button class="btn" type="submit" id="invia">Chiedi</button>
                 </form>
                 <p class="contatore" id="contatore" aria-live="off">0/300</p>
@@ -79,10 +80,10 @@
             <ul>
                 <li>L'<strong>Analista alla Fabbri</strong> è un omaggio generato da un'intelligenza artificiale. Non è Dario Fabbri e non ha alcun legame con lui.</li>
                 <li>Il personaggio è una <strong>caricatura disegnata a mano</strong>, non una foto. Accanto c'è sempre la dicitura che non è Dario Fabbri.</li>
-                <li>La risposta viene <strong>generata al momento</strong> da un modello AI (Cloudflare Workers AI), guidato da una scheda di stile ricavata dal materiale di questo sito: lessico, citazioni e modi di dire. Non usa trascrizioni, video o libri.</li>
+                <li>La risposta viene <strong>generata al momento</strong> da un modello AI (Cloudflare Workers AI), guidato da una scheda di stile e da un archivio di appunti scritti per questo sito, in parole nostre: nessuna trascrizione e nessun testo copiato. Risponde a qualunque domanda leggendola col metodo geopolitico; se mancano fatti, lo dice con ironia invece di inventare.</li>
                 <li>Il testo della tua domanda viene inviato al servizio per generare la risposta. Questo sito non lo salva e non conserva nessuna cronologia.</li>
                 <li>Il servizio è gratuito e ha dei limiti: poche domande ogni dieci minuti per persona e un tetto giornaliero complessivo. Se sono esauriti, riprova più tardi.</li>
-                <li>L'analista non commenta la cronaca recente, non fa previsioni su fatti in corso e non parla di persone private.</li>
+                <li>L'analista può commentare l'attualità, ma come lettura di metodo: le cose cambiano e i fatti possono essere superati. Non fa previsioni su date o esiti, non insulta persone e non parla di persone private.</li>
                 <li>I testi sono parafrasi nello spirito del metodo, <strong>non citazioni</strong>, e non vanno attribuiti a Fabbri. Può sbagliare: non usarlo come fonte.</li>
                 <li>Sono solo testi: nessuna voce clonata.</li>
             </ul>
@@ -108,6 +109,10 @@
             var bolla = document.getElementById('bubble');
             var out = document.getElementById('out');
             var avatar = document.getElementById('avatar');
+            var azioni = document.getElementById('azioni');
+            var ultima = '';
+            var attese = ["L'analista ci pensa…", 'Sta cercando il paragone giusto…', 'Sta guardando la carta geografica…', 'Sta decidendo da quale secolo cominciare…'];
+            var giro = null;
             var chips = document.getElementById('chips');
             var chipsAltre = document.getElementById('chips-altre');
             var altre = document.getElementById('altre');
@@ -115,7 +120,7 @@
             var timer = null;
             var riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            function volto(e) { avatar.innerHTML = face(e); }
+            function volto(e, m) { avatar.innerHTML = face(e, m); }
             volto(2);
 
             function aggiornaContatore() {
@@ -126,6 +131,9 @@
 
             function fermaScrittura() {
                 clearInterval(timer);
+                clearInterval(giro);
+                azioni.hidden = true;
+                azioni.textContent = '';
                 stage.classList.remove('talking');
                 out.classList.remove('cursor');
             }
@@ -137,8 +145,42 @@
                 var p = document.createElement('p');
                 p.textContent = testo;
                 out.appendChild(p);
-                if (extraClasse === 'attesa') out.classList.add('cursor');
+                if (extraClasse === 'attesa') {
+                    out.classList.add('cursor');
+                    var n = 0;
+                    giro = setInterval(function () { n = (n + 1) % attese.length; p.textContent = attese[n]; }, 3000);
+                }
                 if (extraClasse === 'errore') bolla.setAttribute('role', 'alert'); else bolla.removeAttribute('role');
+            }
+
+            function bottoneAzione(testo, fn) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'azione';
+                b.textContent = testo;
+                b.addEventListener('click', function () { fn(b); });
+                azioni.appendChild(b);
+            }
+            // Copia e condividi: il testo porta sempre con sé l'avviso, per non farlo scambiare per una citazione.
+            function testoCondivisibile(domanda, testo) {
+                return 'Domanda: ' + domanda + '\n\nRisposta generata dall\'AI dell\'"Analista alla Fabbri" (caricatura, non è Dario Fabbri e non è una sua citazione):\n' + testo + '\n\n' + location.origin + location.pathname;
+            }
+            function mostraAzioniRisposta(domanda, testo) {
+                azioni.textContent = '';
+                var t = testoCondivisibile(domanda, testo);
+                bottoneAzione('Copia', function (b) {
+                    var ok = function () { b.textContent = 'Copiato ✓'; setTimeout(function () { b.textContent = 'Copia'; }, 2000); };
+                    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { b.textContent = 'Non riuscito'; });
+                    else b.textContent = 'Non disponibile';
+                });
+                if (navigator.share) bottoneAzione('Condividi', function () { navigator.share({ title: 'Analista alla Fabbri (risposta generata dall\'AI)', text: t }).catch(function () {}); });
+                bottoneAzione('Nuova domanda', function () { campo.focus(); });
+                azioni.hidden = false;
+            }
+            function mostraAzioniErrore(domanda) {
+                azioni.textContent = '';
+                bottoneAzione('Riprova', function () { chiedi(domanda); });
+                azioni.hidden = false;
             }
 
             // Effetto macchina da scrivere: il testo è già arrivato per intero, qui si rivela soltanto.
@@ -154,6 +196,7 @@
 
                 var pezzi = testo.split(/\n{2,}/).map(function (t) { return t.trim(); }).filter(Boolean);
                 var nodi = pezzi.map(function () { var p = document.createElement('p'); out.appendChild(p); return p; });
+                var perplesso = /non ci ho ragionato|non lo so|non saprei/i.test(testo);
                 var totale = pezzi.reduce(function (a, t) { return a + t.length; }, 0);
 
                 function mostra(n) {
@@ -166,8 +209,10 @@
                 function fine() {
                     fermaScrittura();
                     mostra(totale);
-                    volto(2);
+                    volto(perplesso ? 4 : 2);
                     bolla.onclick = null;
+                    mostraAzioniRisposta(domanda, testo);
+                    bolla.scrollIntoView({ behavior: 'auto', block: 'nearest' });
                 }
 
                 if (riduci) { fine(); return; }
@@ -175,14 +220,17 @@
                 var i = 0;
                 stage.classList.add('talking');
                 out.classList.add('cursor');
-                volto(1);
+                var espr = perplesso ? 4 : 3, aperta = false;
+                volto(espr, 0);
                 bolla.onclick = fine; // un tocco sul fumetto mostra subito tutto
                 timer = setInterval(function () {
                     i += 2;
                     mostra(i);
-                    if (i >= Math.min(90, totale)) volto(2);
+                    if (!perplesso && i >= Math.min(120, totale)) espr = 2;
+                    aperta = !aperta && /\S/.test(testo.slice(i - 2, i)); // la bocca si apre e si chiude sul ritmo del testo
+                    volto(espr, aperta ? 1 : 0);
                     if (i >= totale) fine();
-                }, 26);
+                }, 55);
             }
 
             function imposta(occupato) {
@@ -198,6 +246,8 @@
                 if (domanda.length < 3) { volto(1); messaggio('Scrivi una domanda, oppure scegline una dall\'elenco.', 'errore'); campo.focus(); return; }
                 if (domanda.length > MAX) { volto(1); messaggio('La domanda è troppo lunga: massimo ' + MAX + ' caratteri.', 'errore'); return; }
 
+                ultima = domanda;
+                if (document.activeElement === campo) campo.blur(); // sul telefono chiude la tastiera e lascia vedere la risposta
                 imposta(true);
                 volto(0);
                 messaggio("L'analista ci pensa…", 'attesa');
@@ -219,14 +269,16 @@
                         if (r.ok && r.json.risposta) { scrivi(domanda, r.json.risposta); return; }
                         var msg = r.json && r.json.error;
                         if (!msg) msg = r.status === 429 ? 'Troppe richieste: riprova più tardi.' : 'Qualcosa è andato storto: riprova tra poco.';
-                        volto(1);
+                        volto(4);
                         messaggio(msg, 'errore');
+                        mostraAzioniErrore(domanda);
                     })
                     .catch(function (e) {
-                        volto(1);
+                        volto(4);
                         messaggio(e && e.name === 'AbortError'
                             ? "L'analista ci mette troppo: riprova tra poco."
                             : 'Non riesco a raggiungere il servizio. Controlla la connessione e riprova.', 'errore');
+                        mostraAzioniErrore(domanda);
                     })
                     .then(function () { clearTimeout(scadenza); imposta(false); });
             }

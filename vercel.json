@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/chiedi.js": {
-      "includeFiles": "analista/*.md",
+      "includeFiles": "analista/**/*.md",
       "maxDuration": 30
     }
   }
