@@ -68,6 +68,7 @@
                 <h2 id="lista-termini">I termini ricorrenti di Dario Fabbri</h2>
                 <input type="search" id="cerca" class="cerca" placeholder="Cerca un termine, per esempio «atavico»" aria-label="Cerca un termine" autocomplete="off">
                 <p class="count" id="count" aria-live="polite"></p>
+                <p class="count">Le voci con una spiegazione si aprono con un tocco: sono letture di metodo scritte per questo sito, non citazioni.</p>
                 <ol class="posts-list">
                     <li>Accezione</li>
                     <li>Afflato</li>
@@ -82,8 +83,11 @@
                     <li>Autocrazia</li>
                     <li>Ballon d'essai</li>
                     <li>Bemolle</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Calarsi nello sguardo degli altri <span class="d">Usare le categorie storiche e antropologiche del popolo che si studia, invece delle nostre. È il rimedio alla cecità antropologica dell'Occidente. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Campare di gloria <span class="d">La logica degli imperi: contano prestigio e compimento storico, non il benessere. Per questo sanzioni e costi materiali non li piegano. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Carsico</li>
                     <li>Caveat</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Ceppo dominante <span class="d">Il gruppo che governa le altre etnie dentro un impero, con paternalismo gerarchico: i persiani in Iran, gli han del nord in Cina. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Cifra antropologica</li>
                     <li>Clientes</li>
                     <li>Coeva</li>
@@ -104,9 +108,13 @@
                     <li>Ex abrupto</li>
                     <li>Fatica imperiale</li>
                     <li>Filogenesi</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Fine della storia <span class="d">La narrazione con cui un impero convince le province a occuparsi solo di commercio e consumi. Per la prima volta, in Europa, ci hanno creduto davvero. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Fisiologico</li>
                     <li>Flutto</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Fronti interni <span class="d">La tenuta psicologica, demografica ed economica delle popolazioni: è lì, prima che sul campo di battaglia, che si decidono le guerre. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Geopolitica umana <span class="d">Leggere i popoli prima degli Stati: psicologia collettiva, storia profonda, paure e miti. L'economia viene dopo. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Giaciglio</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Impero autocefalo <span class="d">Una potenza che si pensa civiltà autonoma e originaria, non estensione di un altro: Iran, Cina, Turchia, Russia. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Insurrezione latente e patente</li>
                     <li>Iperuranio</li>
                     <li>Irenico</li>
@@ -114,8 +122,8 @@
                     <li>Lasco</li>
                     <li>Lunare</li>
                     <li>Madre panslava</li>
-                    <li>Mediamente senescente</li>
                     <li>Mediamente</li>
+                    <li>Mediamente senescente</li>
                     <li>Metonimia</li>
                     <li>Milieu culturale</li>
                     <li>Obtorto collo</li>
@@ -127,10 +135,13 @@
                     <li>Planisfero</li>
                     <li>Post storicismo</li>
                     <li>Prodromo</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Razza cosmica <span class="d">L'idea messicana del meticciato come destino, nata dopo la rivoluzione di inizio Novecento. Spiega l'orgoglio del Messico. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Rivierasco</li>
                     <li>Rovesciare il campo</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Satellite dell'impero <span class="d">Una provincia che vive sotto l'ombrello di un egemone lontano, a cui concede mercato e fedeltà in cambio di sicurezza. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Scombiccherato</li>
                     <li>Sofisticazione</li>
+                    <li class="def" tabindex="0" role="button" aria-expanded="false">Stratega e tattico <span class="d">Il tattico gestisce l'oggi; lo stratega salta il presente e lavora sulla struttura, cioè antropologia, demografia, racconto collettivo. <em>(Spiegazione del sito, non una citazione.)</em></span></li>
                     <li>Talassocratico</li>
                     <li>Talassocrazia</li>
                     <li>Tellurgico</li>
@@ -161,6 +172,12 @@
                 voci.forEach(function (el, i) { var ok = testi[i].indexOf(q) > -1; el.hidden = !ok; if (ok) n++; });
                 conta.textContent = n + (n === 1 ? ' termine' : ' termini') + '';
             }
+            // Le voci con spiegazione si aprono con clic o tastiera (Invio/Spazio).
+            document.querySelectorAll('.posts-list li.def').forEach(function (li) {
+                var apri = function () { li.setAttribute('aria-expanded', li.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); };
+                li.addEventListener('click', apri);
+                li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(); } });
+            });
             campo.addEventListener('input', filtra);
             filtra();
         })();
