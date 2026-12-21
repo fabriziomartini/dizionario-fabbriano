@@ -88,12 +88,17 @@ export default async function handler(req, res) {
   try { system = buildSystem(read('scheda-stile.md'), read('ispirazione.md')); } catch { return send(res, 500, { error: 'Servizio non disponibile.' }, cors); }
 
   try {
-    const out = await callModel({ system, user: buildUser(q.text, passages), cfg });
-    limiter.countDay();
-    let text = tidy(out.text);
-    if (out.truncated) text = trimToSentence(text);
-    const problem = outputProblem(text);
-    if (problem) { console.warn('chiedi: risposta scartata:', problem); return send(res, 502, { error: 'Risposta non valida: riprova.' }, cors); }
+    limiter.countDay(); // si conta prima della chiamata: richieste in parallelo non possono sforare il tetto
+    const user = buildUser(q.text, passages);
+    let text = '', problem = 'vuota';
+    for (let tentativo = 0; tentativo < 2 && problem; tentativo++) { // una sola ripetizione se il controllo scarta la risposta
+      const out = await callModel({ system, user, cfg });
+      text = tidy(out.text);
+      if (out.truncated) text = trimToSentence(text);
+      problem = outputProblem(text);
+      if (problem) console.warn('chiedi: risposta scartata:', problem, 'tentativo', tentativo + 1);
+    }
+    if (problem) return send(res, 502, { error: 'Risposta non valida: riprova.' }, cors);
     return send(res, 200, { risposta: text }, cors);
   } catch (e) {
     console.warn('chiedi: errore modello, stato', e.status); // solo il codice, mai il testo della domanda

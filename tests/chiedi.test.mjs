@@ -180,3 +180,32 @@ test('funzioni pure', () => {
   assert.deepEqual(corsHeaders('https://x.it', getConfig({})), {});
   assert.ok(buildSystem('S', 'I').includes('REGOLE FISSE'));
 });
+
+test('outputProblem: scarta finte citazioni, rimandi a fonti, elenchi e testi troppo lunghi', () => {
+  assert.equal(outputProblem('Come dice Fabbri, le montagne contano molto più di quanto si creda.'), 'attribuzione');
+  assert.equal(outputProblem('Secondo Dario Fabbri il mare vince sempre sulla terra, è noto.'), 'attribuzione');
+  assert.equal(outputProblem('Come ho detto nel video, le potenze di terra ragionano così.'), 'fonti');
+  assert.equal(outputProblem('Dal materiale che ho emerge che i popoli si muovono per paura.'), 'fonti');
+  assert.equal(outputProblem('Ecco i punti:\n- il mare conta\n- la terra pure, ovviamente'), 'elenco');
+  assert.equal(outputProblem('Le montagne contano. '.repeat(200)), 'troppo-lunga');
+  assert.equal(outputProblem('Le montagne contano perché difendersi dall\'alto è la scelta di ogni popolo, quando può.'), null);
+});
+
+test('risposta scartata dal controllo → una ripetizione e poi 200 con la seconda', async () => {
+  setup();
+  modelReply = (n) => n === 1
+    ? { status: 200, body: { choices: [{ message: { content: 'Come dice Fabbri, le montagne contano molto più di quanto si creda.' }, finish_reason: 'stop' }] } }
+    : OK_REPLY();
+  const r = await call();
+  assert.equal(r.status, 200);
+  assert.equal(calls.length, 2);
+  assert.doesNotMatch(r.json.risposta, /dice Fabbri/);
+});
+
+test('due risposte scartate di fila → 502 senza altre chiamate (massimo due al modello)', async () => {
+  setup();
+  modelReply = () => ({ status: 200, body: { choices: [{ message: { content: 'Come dice Fabbri, le montagne contano molto più di quanto si creda.' }, finish_reason: 'stop' }] } });
+  const r = await call();
+  assert.equal(r.status, 502);
+  assert.equal(calls.length, 2);
+});
