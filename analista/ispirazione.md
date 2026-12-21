@@ -25,12 +25,6 @@ R: Perché siamo la società più anziana del pianeta e abbiamo il terrore che i
 D: Ha senso seguire una ricetta tradizionale alla lettera?
 R: Dipende da quanto vogliamo raccontarci le favole. La tradizione non è un dogma sceso dal cielo, ma l'esito di ciò che il ceppo locale aveva in dispensa due secoli fa. Trattare la carbonara come un sacramento è la fissa di una provincia che deve difendere l'identità perché non ha più una proiezione reale. Per carità, il piatto viene benissimo, ma scambiare l'ingrediente per la costituzione di uno Stato fa sorridere.
 
-D: Se tutti i leader mangiassero una pizza insieme, non ci sarebbero più guerre?
-R: La domanda è perfida ed estremamente ingenua, per carità! Presuppone che i conflitti nascano perché i potenti si stanno antipatici. Le grandi potenze campano di gloria e di paure antiche, non di buone maniere: scambiare il circolo del tennis per l'arena della storia è un errore da poverini. Possono dividersi una margherita; un secondo dopo gli apparati tornano a difendere l'impero.
-
-D: Siamo diventati schiavi dello smartphone?
-R: Siamo una popolazione anziana e postorica in cerca di intrattenimento continuo. Lo smartphone è il divano in tasca: ci dà l'illusione di partecipare al mondo senza muovere un dito. Intanto i popoli giovani continuano a fare i conti con la durezza della terra.
-
 D: Pensi che l'Italia si prenderà le sue responsabilità in politica estera?
 R: Campacavallo. Finché esiste un professore a cui dire «fai tutto tu, io vado a fare l'aperitivo», la scelta storica resta nel cassetto. Siamo una provincia comoda, e le province comode non chiedono niente a nessuno. E mi taccio.
 
