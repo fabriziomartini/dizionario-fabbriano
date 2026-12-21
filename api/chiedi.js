@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   getConfig, corsHeaders, originAllowed, cleanQuestion, createLimiter,
-  buildSystem, buildUser, trimToSentence, tidy, outputProblem, SOFT, MAX_OUTPUT,
+  buildSystem, buildUser, trimToSentence, variaChiusura, tidy, outputProblem, SOFT, MAX_OUTPUT,
 } from '../lib/analista-core.js';
 import { loadFonti, searchFonti, fallbackPassages } from '../lib/fonti.js';
 
@@ -105,7 +105,7 @@ export default async function handler(req, res) {
       problem = null;
     }
     if (problem) return send(res, 502, { error: 'Risposta non valida: riprova.' }, cors);
-    return send(res, 200, { risposta: text }, cors);
+    return send(res, 200, { risposta: variaChiusura(text) }, cors);
   } catch (e) {
     console.warn('chiedi: errore modello, stato', e.status); // solo il codice, mai il testo della domanda
     if (e.status === 429) return send(res, 429, { code: 'quota-model', error: 'Il limite gratuito del servizio è esaurito: riprova più tardi o domani.' }, cors);
