@@ -129,10 +129,18 @@ footer p{margin:0 0 .5em}
 }
 @media(min-width:700px){
  .duo{grid-template-columns:1fr 1fr}
- .talk{grid-template-columns:300px 1fr;gap:28px}
+ .talk{grid-template-columns:340px 1fr;gap:34px;align-items:center}
  .pers svg{width:100%}
- .bubble{min-height:260px;padding:22px 26px;font-size:1.15rem}
- .bubble::before{left:-12px;margin-left:0;top:70px;border-top:0;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+ .bubble{min-height:380px;padding:30px 36px;font-size:1.3rem;line-height:1.6;border-radius:40px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;justify-content:center}
+ .bubble::before{left:-14px;margin-left:0;top:calc(50% - 10px);border-top:0;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+ .bubble .eco{font-size:15px}
+ .stage{padding:28px}
  .posts-list{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.talking .pers svg,.cursor::after{animation:none}}
+
+@media(min-width:1000px){
+ .wrap.largo{max-width:1180px}
+ .talk{grid-template-columns:420px 1fr;gap:44px}
+ .bubble{min-height:460px;padding:38px 46px;font-size:1.45rem}
+}
