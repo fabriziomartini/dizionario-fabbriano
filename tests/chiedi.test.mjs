@@ -83,12 +83,16 @@ test('attualità consentita: la regola non vieta più la cronaca ma chiede caute
   assert.match(sys, /le cose cambiano/);
   assert.match(sys, /Niente previsioni su date o esiti/);
 });
-test('nessun materiale pertinente: risposta fissa in stile, 200, senza chiamare il modello né consumare il tetto', async () => {
+test('oracolo: anche una domanda fuori tema va al modello, con le fonti di metodo e la regola 2b', async () => {
   setup();
   const r = await call({ body: { domanda: 'Dammi la ricetta della carbonara' } });
   assert.equal(r.status, 200);
-  assert.match(r.json.risposta, /ragionat|materiale|passo indietro/i);
-  assert.equal(calls.length, 0);
+  assert.equal(calls.length, 1);
+  const sent = JSON.parse(calls[0].opts.body);
+  assert.match(sent.messages[1].content, /Materiale di ragionamento/);
+  assert.match(sent.messages[1].content, /geopolitica|sguardo|impero/i);
+  assert.match(sent.messages[0].content, /Oracolo/);
+  assert.match(sent.messages[0].content, /Non rifiutare per/);
 });
 test('"chi sei?" va comunque al modello (le regole fisse gestiscono l\'identità)', async () => {
   setup();
@@ -103,8 +107,8 @@ test('input: vuoto, non stringa, oltre 300 caratteri → 400 senza chiamare il m
   const long = await call({ body: { domanda: 'a'.repeat(301) } });
   assert.equal(long.status, 400);
   assert.match(long.json.error, /300/);
-  assert.equal((await call({ body: { domanda: 'a'.repeat(300) } })).status, 200); // senza materiale: risposta fissa
-  assert.equal(calls.length, 0);
+  assert.equal((await call({ body: { domanda: 'a'.repeat(300) } })).status, 200);
+  assert.equal(calls.length, 1);
 });
 test('prompt injection: il testo resta nel messaggio utente, delimitato, e i delimitatori vengono neutralizzati', async () => {
   setup();

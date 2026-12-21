@@ -1,6 +1,6 @@
 // Funzione serverless (Vercel) per la chatbox di /analista/: risponde a una domanda nello stile dell'«Analista alla Fabbri»
 // con un modello GRATUITO su Cloudflare Workers AI (piano Free: tetto giornaliero, oltre il quale le richieste falliscono senza addebiti).
-// Le risposte si basano su analista/fonti/*.md (ricerca per parole chiave, lib/fonti.js); senza materiale pertinente il modello non viene chiamato.
+// Le risposte si basano su analista/fonti/*.md (ricerca per parole chiave, lib/fonti.js); senza materiale specifico il bot risponde comunque da oracolo, con le fonti di metodo.
 // Variabili (solo su Vercel, mai nel repo): CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN.
 // Opzionali: AI_MODELS, RATE_PER_IP, RATE_PER_DAY, MAX_TOKENS, ALLOWED_ORIGINS. Vedi lib/analista-core.js.
 // Privacy: nessuna cronologia salvata e nessun log del testo delle domande (si registrano solo codici di stato).
@@ -10,7 +10,7 @@ import {
   getConfig, corsHeaders, originAllowed, cleanQuestion, createLimiter,
   buildSystem, buildUser, trimToSentence, tidy, outputProblem,
 } from '../lib/analista-core.js';
-import { loadFonti, searchFonti, isIdentityQuestion, noMaterialReply } from '../lib/fonti.js';
+import { loadFonti, searchFonti, fallbackPassages } from '../lib/fonti.js';
 
 const limiter = createLimiter();
 const fonti = loadFonti(path.join(process.cwd(), 'analista', 'fonti')); // caricate una volta per istanza
@@ -79,9 +79,9 @@ export default async function handler(req, res) {
 
   const ip = String(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (!limiter.allowIp(ip, cfg.perIp)) return send(res, 429, { code: 'quota-ip', error: 'Troppe domande in poco tempo: riprova tra qualche minuto.' }, cors);
-  // Ricerca sul materiale interno: se non c'è nulla di pertinente non si spende quota del modello, si risponde con la formula fissa.
-  const passages = searchFonti(q.text, fonti);
-  if (!passages.length && !isIdentityQuestion(q.text)) return send(res, 200, { risposta: noMaterialReply() }, cors);
+  // Ricerca sul materiale interno; se non c'è nulla di specifico il bot risponde comunque da oracolo, con le fonti di metodo.
+  const specific = searchFonti(q.text, fonti);
+  const passages = specific.length ? specific : fallbackPassages(fonti);
   if (!limiter.dayOk(cfg.perDay)) return send(res, 429, { code: 'quota-day', error: 'Il limite gratuito di oggi è esaurito: riprova domani.' }, cors);
 
   let system;

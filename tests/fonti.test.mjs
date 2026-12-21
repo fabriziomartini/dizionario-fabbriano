@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseFonte, loadFonti, searchFonti, isIdentityQuestion, noMaterialReply, MIN_SCORE } from '../lib/fonti.js';
+import { parseFonte, loadFonti, searchFonti, isIdentityQuestion, fallbackPassages } from '../lib/fonti.js';
 
 const dir = path.join(process.cwd(), 'analista', 'fonti');
 const fonti = loadFonti(dir);
@@ -60,14 +60,7 @@ test('domande sull\'identità sono riconosciute (vanno al modello, che risponde 
   assert.ok(!isIdentityQuestion('Perché la Cina è inevitabile?'));
 });
 
-test('risposta senza materiale: in stile, mai finta citazione, mai dichiara di essere Fabbri', () => {
-  const seen = new Set();
-  for (let i = 0; i < 30; i++) {
-    const t = noMaterialReply(i / 30);
-    seen.add(t);
-    assert.ok(t.length > 80 && t.length < 600);
-    assert.ok(!/sono (dario )?fabbri/i.test(t));
-    assert.ok(!/video|fonte|fonti/i.test(t));
-  }
-  assert.ok(seen.size >= 3);
+test('fallback: senza materiale specifico arrivano le tre fonti di metodo', () => {
+  const f = fallbackPassages(fonti);
+  assert.deepEqual(f.map((x) => x.id), ['metodo-geopolitica-umana', 'imperi-logica-gloria', 'occidente-cecita-antropologica']);
 });
