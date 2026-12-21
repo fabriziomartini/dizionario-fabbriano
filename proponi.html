@@ -15,11 +15,13 @@
     <meta property="og:url" content="https://fabriziomartini.github.io/dizionario-fabbriano/proponi.html">
     <meta property="og:title" content="Contribuisci al Dizionario Fabbriano">
     <meta property="og:description" content="Invia il tuo suggerimento: aiutaci ad ampliare la raccolta delle parole di Dario Fabbri.">
-    <meta property="og:image" content="img/foto-dario-fabbri.jpg">
+    <meta property="og:image" content="https://fabriziomartini.github.io/dizionario-fabbriano/img/og.png">
 
-    <link rel="icon" type="image/x-icon" href="img/foto-dario-fabbri.jpg">
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fumetto.css">
 
     <script type="application/ld+json">
     {
@@ -51,23 +53,18 @@
 
 <body>
 
-    <nav class="w3-bar" aria-label="Navigazione principale">
-        <a href="/dizionario-fabbriano/" class="w3-bar-item w3-mobile">Vocaboli</a>  
-        <a href="/dizionario-fabbriano/citazioni.html" class="w3-bar-item w3-mobile">Citazioni</a>
-        <a href="/dizionario-fabbriano/biografia.html" class="w3-bar-item w3-mobile">Biografia</a>
-        <a href="/dizionario-fabbriano/analista/" class="w3-bar-item w3-mobile">Chiedi all'analista</a>
-        <a href="/dizionario-fabbriano/proponi.html" class="w3-bar-item w3-mobile">Proponi un vocabolo</a>
-    </nav>
+    <nav class="nav" aria-label="Navigazione principale"><div class="wrap"><a href="index.html">Vocaboli</a><a href="citazioni.html">Citazioni</a><a href="biografia.html">Biografia</a><a href="analista/">Chiedi all'analista</a><a href="proponi.html" aria-current="page">Proponi un vocabolo</a></div></nav>
 
-    <main class="w3-container">
+    <main class="wrap">
         <article class="blurb">
-            <header class="w3-center w3-padding-32">
+            <header class="hero">
                 <h1>Assimilati all'iperuranio</h1>
-                <p class="w3-large">Aiutaci ad espandere l'armamentario linguistico di <strong>Dario Fabbri</strong>.</p>
+                <p class="lead">Aiutaci ad espandere l'armamentario linguistico di <strong>Dario Fabbri</strong>.</p>
             </header>
+            <div class="avviso" role="note"><b>Progetto di fan, in forma di parodia.</b> Il personaggio è una caricatura disegnata a mano. Il bot è un'imitazione di stile generata da un'intelligenza artificiale: le sue risposte non sono dichiarazioni di Dario Fabbri e non vanno prese come sue citazioni. <a href="analista/">Prova il bot</a>.</div>
 
-            <section class="form-container" style="max-width: 800px; margin: 0 auto;">
-                <div class="w3-card-4">
+            <section class="form-container">
+                <div class="box">
                     <iframe 
                         src="https://docs.google.com/forms/d/e/1FAIpQLSdcNt6s30QBix_zHWQW60914Fy16VAf5kSZgIzRKMcWlxqf2g/viewform?embedded=true" 
                         title="Form per suggerire nuovi vocaboli"
@@ -84,8 +81,7 @@
         </article>
     </main>
 
-    <footer id="main-footer" class="w3-margin-top">
-        </footer>
+    <footer id="main-footer"></footer>
 
 </body>
 </html>

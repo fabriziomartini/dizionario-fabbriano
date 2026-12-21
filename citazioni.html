@@ -15,11 +15,13 @@
     <meta property="og:url" content="https://fabriziomartini.github.io/dizionario-fabbriano/citazioni.html">
     <meta property="og:title" content="Le migliori citazioni di Dario Fabbri - Geopolitica e Antropologia">
     <meta property="og:description" content="Una selezione delle analisi più profonde e dei modi di dire celebri di Dario Fabbri.">
-    <meta property="og:image" content="img/foto-dario-fabbri.jpg">
+    <meta property="og:image" content="https://fabriziomartini.github.io/dizionario-fabbriano/img/og.png">
 
-    <link rel="icon" type="image/x-icon" href="img/foto-dario-fabbri.jpg">
-    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fumetto.css">
 
     <script type="application/ld+json">
     {
@@ -51,22 +53,20 @@
 
 <body>
 
-    <nav class="w3-bar" aria-label="Navigazione principale">
-        <a href="/dizionario-fabbriano/" class="w3-bar-item w3-mobile">Vocaboli</a>  
-        <a href="/dizionario-fabbriano/citazioni.html" class="w3-bar-item w3-mobile">Citazioni</a>
-        <a href="/dizionario-fabbriano/biografia.html" class="w3-bar-item w3-mobile">Biografia</a>
-        <a href="/dizionario-fabbriano/analista/" class="w3-bar-item w3-mobile">Chiedi all'analista</a>
-        <a href="/dizionario-fabbriano/proponi.html" class="w3-bar-item w3-mobile">Proponi un vocabolo</a>
-    </nav>
+    <nav class="nav" aria-label="Navigazione principale"><div class="wrap"><a href="index.html">Vocaboli</a><a href="citazioni.html" aria-current="page">Citazioni</a><a href="biografia.html">Biografia</a><a href="analista/">Chiedi all'analista</a><a href="proponi.html">Proponi un vocabolo</a></div></nav>
 
-    <main class="w3-container">
+    <main class="wrap">
         <article class="blurb">
             <header>
                 <h1>Citazioni di Dario Fabbri</h1>
-                <p class="w3-text-grey">Le analisi più profonde di Dario Fabbri sulla grammatica del mondo.</p>
+                <p class="lead">Le analisi più profonde di Dario Fabbri sulla grammatica del mondo.</p>
             </header>
+            <div class="avviso" role="note"><b>Progetto di fan, in forma di parodia.</b> Il personaggio è una caricatura disegnata a mano. Il bot è un'imitazione di stile generata da un'intelligenza artificiale: le sue risposte non sono dichiarazioni di Dario Fabbri e non vanno prese come sue citazioni. <a href="analista/">Prova il bot</a>.</div>
 
             <section aria-label="Analisi e Riflessioni">
+                <input type="search" id="cerca" class="cerca" placeholder="Cerca nelle citazioni, per esempio «Caucaso»" aria-label="Cerca nelle citazioni" autocomplete="off">
+                <p class="count" id="count" aria-live="polite"></p>
+                <div style="height:14px"></div>
                 <figure class="fabbri-quote">
                     <blockquote>"Sul piano ideologico disarticola parzialmente l'immagine di inevitabilità della Cina di Pechino."</blockquote>
                 </figure>
@@ -105,9 +105,9 @@
 
             <section aria-label="Modi di dire e catchphrases">
                 <h2>Modi di dire</h2>
-                <p class="w3-text-grey">Il lessico colloquiale e i "fabbrianismi" più ricorrenti.</p>
+                <p>Il lessico colloquiale e i "fabbrianismi" più ricorrenti.</p>
                 
-                <ul class="w3-ul w3-hoverable posts-list">
+                <ul class="posts-list modi">
                     <li>Detto questo...</li>
                     <li>E mi taccio.</li>
                     <li>Ahi noi...</li>
@@ -123,8 +123,25 @@
         </article>
     </main>
 
-    <footer id="main-footer">
-        </footer>
+    <footer id="main-footer"></footer>
 
+
+    <script>
+        // Ricerca live (ignora accenti e maiuscole) sull'elenco già presente nell'HTML: senza JavaScript resta l'elenco completo.
+        (function () {
+            var campo = document.getElementById('cerca');
+            var conta = document.getElementById('count');
+            var voci = Array.prototype.slice.call(document.querySelectorAll('.fabbri-quote'));
+            var norm = function (s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+            var testi = voci.map(function (el) { return norm(el.textContent); });
+            function filtra() {
+                var q = norm(campo.value.trim()), n = 0;
+                voci.forEach(function (el, i) { var ok = testi[i].indexOf(q) > -1; el.hidden = !ok; if (ok) n++; });
+                conta.textContent = n + (n === 1 ? ' citazione' : ' citazioni') + '';
+            }
+            campo.addEventListener('input', filtra);
+            filtra();
+        })();
+    </script>
 </body>
 </html>
