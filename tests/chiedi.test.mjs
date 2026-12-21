@@ -212,8 +212,3 @@ test('due risposte scartate di fila → 502 senza altre chiamate (massimo due al
   assert.equal(r.status, 502);
   assert.equal(calls.length, 2);
 });
-
-test('tidy toglie il tic finale «E mi taccio»', async () => {
-  const { tidy } = await import('../lib/analista-core.js');
-  assert.equal(tidy('Siamo una provincia, poverini. E mi taccio.'), 'Siamo una provincia, poverini.');
-});
