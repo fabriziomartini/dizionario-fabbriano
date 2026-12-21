@@ -52,14 +52,14 @@ test('CORS: OPTIONS e POST da altro dominio → 403 senza header CORS', async ()
 });
 test('metodo GET → 405', async () => { setup(); assert.equal((await call({ method: 'GET' })).status, 405); });
 
-test('domanda valida → 200 con risposta; chiamata a Cloudflare con max_tokens 500 e prompt corretto', async () => {
+test('domanda valida → 200 con risposta; chiamata a Cloudflare con max_tokens 300 e prompt corretto', async () => {
   setup();
   const r = await call();
   assert.equal(r.status, 200);
   assert.ok(r.json.risposta.length > 20);
   assert.equal(r.headers['Access-Control-Allow-Origin'], SITE);
   const sent = JSON.parse(calls[0].opts.body);
-  assert.equal(sent.max_tokens, 500);
+  assert.equal(sent.max_tokens, 300);
   assert.match(calls[0].url, /accounts\/acc\/ai\/v1\/chat\/completions$/);
   assert.equal(calls[0].opts.headers.Authorization, 'Bearer tok');
   assert.match(sent.messages[0].content, /REGOLE FISSE/);
