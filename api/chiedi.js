@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   getConfig, corsHeaders, originAllowed, cleanQuestion, createLimiter,
-  buildSystem, buildUser, trimToSentence, tidy, outputProblem,
+  buildSystem, buildUser, trimToSentence, tidy, outputProblem, SOFT, MAX_OUTPUT,
 } from '../lib/analista-core.js';
 import { loadFonti, searchFonti, fallbackPassages } from '../lib/fonti.js';
 
@@ -90,13 +90,19 @@ export default async function handler(req, res) {
   try {
     limiter.countDay(); // si conta prima della chiamata: richieste in parallelo non possono sforare il tetto
     const user = buildUser(q.text, passages);
-    let text = '', problem = 'vuota';
-    for (let tentativo = 0; tentativo < 2 && problem; tentativo++) { // una sola ripetizione se il controllo scarta la risposta
+    const ispirazione = read('ispirazione.md');
+    let text = '', problem = 'vuota', ultimaOk = '';
+    for (let tentativo = 0; tentativo < 3 && problem; tentativo++) { // fino a 3 tentativi se il controllo scarta la risposta
       const out = await callModel({ system, user, cfg });
       text = tidy(out.text);
       if (out.truncated) text = trimToSentence(text);
-      problem = outputProblem(text);
+      problem = outputProblem(text, ispirazione);
+      if (problem && SOFT.has(problem)) ultimaOk = text; // difetto di stile, non di sicurezza: tenuta come ripiego
       if (problem) console.warn('chiedi: risposta scartata:', problem, 'tentativo', tentativo + 1);
+    }
+    if (problem && ultimaOk) { // dopo i tentativi meglio una risposta un po' imperfetta che un errore
+      text = ultimaOk.length > MAX_OUTPUT ? trimToSentence(ultimaOk.slice(0, MAX_OUTPUT)) : ultimaOk;
+      problem = null;
     }
     if (problem) return send(res, 502, { error: 'Risposta non valida: riprova.' }, cors);
     return send(res, 200, { risposta: text }, cors);

@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/chiedi.js';
-import { cleanQuestion, buildSystem, trimToSentence, outputProblem, getConfig, corsHeaders } from '../lib/analista-core.js';
+import { cleanQuestion, buildSystem, trimToSentence, outputProblem, copiaEsempi, SOFT, getConfig, corsHeaders } from '../lib/analista-core.js';
 
 const SITE = 'https://fabriziomartini.github.io';
 const realFetch = globalThis.fetch;
@@ -205,10 +205,28 @@ test('risposta scartata dal controllo → una ripetizione e poi 200 con la secon
   assert.doesNotMatch(r.json.risposta, /dice Fabbri/);
 });
 
-test('due risposte scartate di fila → 502 senza altre chiamate (massimo due al modello)', async () => {
+test('risposte scartate di fila → 502 senza altre chiamate (massimo tre al modello)', async () => {
   setup();
   modelReply = () => ({ status: 200, body: { choices: [{ message: { content: 'Come dice Fabbri, le montagne contano molto più di quanto si creda.' }, finish_reason: 'stop' }] } });
   const r = await call();
   assert.equal(r.status, 502);
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 3);
+});
+
+test('difetto solo di stile (riassunto finale) per tre volte → 200 con il ripiego', async () => {
+  setup();
+  modelReply = () => ({ status: 200, body: { choices: [{ message: { content: 'Gli italiani amano il calcio come una provincia ama l\'impero, poverini. Insomma, il calcio è il nostro impero.' }, finish_reason: 'stop' }] } });
+  const r = await call();
+  assert.equal(r.status, 200);
+  assert.equal(calls.length, 3);
+  assert.match(r.json.risposta, /poverini/);
+});
+
+test('copiaEsempi rileva frasi riprese dagli esempi, non le somiglianze generiche', () => {
+  const esempi = 'Siamo una provincia comoda e le province comode non chiedono niente a nessuno.';
+  assert.equal(copiaEsempi('Boh: siamo una provincia comoda e le province comode non chiedono nulla.', esempi), true);
+  assert.equal(copiaEsempi('Gli italiani amano il calcio come una provincia ama l\'impero.', esempi), false);
+  assert.equal(copiaEsempi('qualsiasi cosa', ''), false);
+  assert.equal(outputProblem('Siamo una provincia comoda e le province comode non chiedono niente a nessuno, poverini.', esempi), 'copia');
+  assert.ok(SOFT.has('copia') && !SOFT.has('attribuzione'));
 });
