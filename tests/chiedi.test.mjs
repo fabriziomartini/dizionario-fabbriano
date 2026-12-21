@@ -230,3 +230,14 @@ test('copiaEsempi rileva frasi riprese dagli esempi, non le somiglianze generich
   assert.equal(outputProblem('Siamo una provincia comoda e le province comode non chiedono niente a nessuno, poverini.', esempi), 'copia');
   assert.ok(SOFT.has('copia') && !SOFT.has('attribuzione'));
 });
+
+test('temperatura: default 0.9, configurabile e con tetto', () => {
+  assert.equal(getConfig({}).temperature, 0.9);
+  assert.equal(getConfig({ TEMPERATURE: '0.5' }).temperature, 0.5);
+  assert.equal(getConfig({ TEMPERATURE: '5' }).temperature, 1.2);
+});
+
+test('le note sul meccanismo comico degli esempi non devono trapelare', () => {
+  assert.equal(outputProblem('Siamo una provincia, poverini. [Perché fa ridere: il paragone domestico.]'), 'prompt');
+  assert.equal(outputProblem('Siamo una provincia comoda, poverini, e ci piace così. Meccanismo: rovesciamento.'), 'prompt');
+});
