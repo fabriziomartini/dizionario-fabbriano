@@ -1,0 +1,126 @@
+/* Dizionario Fabbriano: stile "fumetto editoriale".
+   Mobile-first. Unico foglio di stile del sito (sostituisce w3.css e style.css). */
+:root{--bg:#fff4d6;--navy:#1f2a44;--hot:#ff6b3d;--teal:#3fb6a8;--ink:#1c1c1c;--card:#fffdf6;--r:14px;
+--h:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;--b:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-text-size-adjust:100%}
+a{color:var(--navy);text-underline-offset:2px}
+a:hover{color:var(--hot)}
+img{max-width:100%;height:auto}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.box{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink)}
+h1,h2,h3{font-family:var(--h);font-weight:800;line-height:1.1;margin:0;color:var(--navy)}
+h1{font-size:clamp(2.1rem,8.5vw,3.5rem)}
+h2{font-size:clamp(1.5rem,5.5vw,2.1rem);margin:0 0 14px}
+h3{font-size:1.3rem;margin:1.4em 0 .4em}
+.tag{display:inline-block;font:700 12px/1 var(--b);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* Navigazione */
+.nav{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:3px solid var(--ink)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#fff4d6;text-decoration:none;font:700 15px var(--b);padding:9px 13px;border-radius:999px}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff4d6}
+.nav a[aria-current]{background:var(--hot);color:var(--ink)}
+
+/* Intestazione di pagina e avviso di parodia */
+.hero{padding:26px 0 6px}
+.hero .lead{font-size:1.1rem;max-width:34em;margin:10px 0 0}
+.avviso{margin:18px 0 6px;padding:12px 14px;background:#d9f3ef;border:2.5px solid var(--ink);border-radius:var(--r);font-size:15px;line-height:1.5}
+.avviso b{font-family:var(--h);font-size:1.05em}
+.avviso a{color:var(--ink)}
+main{padding-bottom:10px}
+section{padding:18px 0}
+
+/* Pulsanti e campi */
+.btn{font:700 16px var(--b);padding:12px 18px;background:var(--hot);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;min-height:48px}
+.btn:hover:not(:disabled){background:#ff8259}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.65;cursor:wait}
+input[type=search],input[type=text],textarea{width:100%;min-width:0;font:400 17px var(--b);padding:12px 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid var(--teal);outline-offset:1px}
+.count{font-size:14px;color:#555;margin:8px 0 0}
+
+/* Glossario */
+.posts-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.posts-list li{padding:10px 12px;font:500 16px/1.25 var(--b);background:var(--card);border:2px solid var(--ink);border-radius:12px}
+.posts-list li[hidden]{display:none}
+.posts-list li.def{cursor:pointer}
+.posts-list li.def:hover,.posts-list li[aria-expanded=true]{background:#ffd9c9}
+.posts-list .d{display:none;font-size:14px;margin-top:6px;color:#333;font-weight:400}
+.posts-list li[aria-expanded=true] .d{display:block}
+.cerca{margin-top:14px}
+
+/* Citazioni vere: sempre su fondo blu con etichetta */
+.fabbri-quote{margin:0 0 16px;padding:16px;background:var(--navy);color:#fff4d6;border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink)}
+.fabbri-quote[hidden]{display:none}
+.fabbri-quote::before{content:"Citazione vera";display:inline-block;font:700 12px/1 var(--b);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border:2px solid var(--ink);border-radius:999px;background:#fff4d6;color:var(--ink)}
+.fabbri-quote blockquote{margin:12px 0 0;font:500 1.15rem/1.45 var(--h)}
+.vera{padding:16px;background:var(--navy);color:#fff4d6;border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink)}
+.vera .tag{background:#fff4d6}
+.vera blockquote{margin:12px 0 0;font:500 1.2rem/1.4 var(--h)}
+.vera cite{display:block;margin-top:10px;font:400 13px var(--b);opacity:.8}
+.gen{padding:16px;background:#fff;border:2.5px dashed var(--ink);border-radius:var(--r)}
+.gen .tag{background:var(--hot)}
+.gen p{margin:12px 0 0;font-style:italic}
+.duo{display:grid;gap:16px}
+
+/* Testi lunghi (biografia, ecc.) */
+.blurb p,.blurb li{max-width:46em}
+.blurb ul{padding-left:1.2em}
+.blurb li{margin-bottom:.5em}
+.blurb h2{margin-top:1.6em;padding-bottom:.3em;border-bottom:3px solid var(--ink)}
+.meta-info{color:#555;font-size:.9rem}
+.highlight-box{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;margin:1.2rem 0}
+.cta-box{background:var(--navy);color:#fff4d6;padding:18px;border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink);margin-top:2rem;text-align:center}
+.cta-box a{color:#ffd9c9}
+.faq-item{margin-bottom:1.2rem}
+.blurb table{width:100%;border-collapse:collapse;margin:1.2rem 0;background:var(--card);border:2.5px solid var(--ink)}
+.blurb th,.blurb td{padding:.6rem .8rem;text-align:left;border-bottom:1.5px solid var(--ink);vertical-align:top}
+.blurb th{background:#ffd9c9;font-family:var(--h)}
+.table-scroll{overflow-x:auto}
+.form-container .box{overflow:hidden;padding:0}
+.form-container iframe{display:block;width:100%;border:0}
+
+/* Avatar e fumetto */
+.stage{margin:20px 0;padding:16px}
+.talk{display:grid;grid-template-columns:116px 1fr;gap:12px;align-items:start}
+.pers{text-align:center}
+.pers svg{width:100%;height:auto;display:block}
+.pers small{display:block;font-size:11px;line-height:1.25;margin-top:4px;color:#444}
+.talking .pers svg{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px) rotate(-1deg)}}
+.bubble{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:var(--r);padding:12px 14px;min-height:104px}
+.bubble::before{content:"";position:absolute;left:-12px;top:26px;width:18px;height:18px;background:#fff;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg)}
+.bubble .tag{background:var(--hot);margin-bottom:8px}
+.bubble p{margin:0 0 .6em}
+.bubble p:last-child{margin-bottom:0}
+.bubble .eco{font-size:14px;color:#555}
+.bubble.errore{background:#fdeeee}
+.bubble.errore::before{background:#fdeeee}
+.cursor::after{content:"▍";animation:bl 1s steps(2) infinite;margin-left:1px}
+@keyframes bl{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chip{font:500 15px/1.25 var(--b);text-align:left;padding:9px 12px;background:#fff;border:2px solid var(--ink);border-radius:12px;cursor:pointer;color:var(--ink)}
+.chip:hover,.chip:focus-visible{background:var(--teal)}
+.chips-altre[hidden]{display:none}
+.chip-altre{font:700 14px var(--b);background:transparent;border:2px dashed var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+form.ask{display:flex;gap:8px}
+form.ask .btn{flex:none}
+.contatore{font-size:13px;color:#555;margin:6px 0 0;text-align:right}
+.contatore.limite{color:#8a1c1c;font-weight:700}
+.nota{font-size:14px;color:#444;margin:10px 0 0}
+
+/* Piè di pagina */
+footer{margin-top:20px;padding:22px 0 40px;border-top:3px solid var(--ink);font-size:14px;background:transparent}
+footer .footer-content{text-align:left}
+footer p{margin:0 0 .5em}
+
+@media(min-width:700px){
+ .duo{grid-template-columns:1fr 1fr}
+ .talk{grid-template-columns:150px 1fr}
+ .posts-list{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.talking .pers svg,.cursor::after{animation:none}}
