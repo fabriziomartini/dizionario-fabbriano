@@ -1,10 +1,10 @@
 /* Caricatura disegnata a mano (SVG), ispirata a img/foto-dario-fabbri.jpg: testa calva e allungata, fronte alta, orecchie in fuori,
-   sopracciglia sottili, camicia azzurra a collo aperto sotto giacca blu. Non è una foto e non è una persona reale:
+   sopracciglia sottili, camicia azzurra a collo aperto sotto giacca blu. Barba corta sulla mascella, sopracciglia folte, palpebre pesanti. Non è una foto e non è una persona reale:
    la didascalia "Caricatura generata, non è Dario Fabbri" sta sempre accanto.
    Espressioni: 0 pensa, 1 sopracciglio alzato, 2 sorride, 3 ironico, 4 perplesso. m=1: bocca aperta (parla). */
 var K='#1c1c1c',X=['pensa','sopracciglio','sorride','ironico','perplesso'];
 function face(e,m){
- var b='stroke="'+K+'" stroke-width="3.6" stroke-linecap="round" fill="none"',s='',
+ var b='stroke="'+K+'" stroke-width="4.8" stroke-linecap="round" fill="none"',s='',
   line=function(d){return '<path d="'+d+'" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';},
   mo=m?'<ellipse cx="70" cy="94" rx="7.5" ry="5.5" fill="#7a2d2d" stroke="'+K+'" stroke-width="2.2"/>':'';
  // giacca, camicia a collo aperto, microfono
@@ -15,8 +15,11 @@ function face(e,m){
  // orecchie, testa allungata e affusolata verso il mento
  s+='<ellipse cx="44" cy="64" rx="5.5" ry="11" fill="#e8c09b" stroke="'+K+'" stroke-width="2"/><ellipse cx="96" cy="64" rx="5.5" ry="11" fill="#e8c09b" stroke="'+K+'" stroke-width="2"/>';
  s+='<path d="M45 48Q45 12 70 12Q95 12 95 48L94 72Q91 104 70 113Q49 104 46 72Z" fill="#f1cfae" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/><path d="M54 24Q62 17 75 19" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>';
+ // barba corta: ombra sulla mascella, sul mento e sui baffi
+ s+='<path d="M46 72Q51 105 70 113Q89 105 94 72Q91 93 82 100Q70 107 58 100Q49 93 46 72Z" fill="#8a7565" opacity=".32"/><path d="M60 91Q70 86 80 91Q70 92 60 91Z" fill="#6f5d50" opacity=".55"/><ellipse cx="70" cy="106" rx="8" ry="3.5" fill="#8a7565" opacity=".3"/>';
  // guance incavate, occhi, naso lungo
  s+='<path d="M55 76Q54 88 58 97M85 76Q86 88 82 97" stroke="#c9a07c" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>';
+ s+='<path d="M54 60Q59 57.3 64 60M76 60Q81 57.3 86 60" stroke="'+K+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
  var px=e==0?1.5:e==4?-1.5:0,py=e==0||e==4?-1.5:0;
  s+='<ellipse cx="59" cy="63" rx="4.8" ry="'+(e==1?3:2.4)+'" fill="#fff" stroke="'+K+'" stroke-width="1.5"/><ellipse cx="81" cy="63" rx="4.8" ry="3" fill="#fff" stroke="'+K+'" stroke-width="1.5"/><circle cx="'+(59+px)+'" cy="'+(63+py)+'" r="2.1" fill="'+K+'"/><circle cx="'+(81+px)+'" cy="'+(63+py)+'" r="2.1" fill="'+K+'"/>';
  s+='<path d="M70 64L67 83Q70 86 74 83" stroke="'+K+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
